@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心动参谋 · 你的私人恋爱军师</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 21l1.9-5.1a8.3 8.3 0 0 1-1-4 8.4 8.4 0 0 1 8.6-8.4 8.4 8.4 0 0 1 8.5 8z"/>
+  </symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 4V2M15 10V8M12.5 6.5h-2M19.5 6.5h-2M4 20l9-9M17 17l.9.9M20 14l.9.9"/>
+  </symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8V5a2 2 0 0 1 2-2h3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/>
+    <path d="M7 12h10"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5 9 4z"/><path d="M9 4v14M15 6.5v14"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12.5l5.5 5.5L20 6.5"/>
+  </symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="8" width="17" height="12" rx="4.2"/>
+    <path d="M12 4.2V8M8.2 13.6h.01M15.8 13.6h.01M9.4 16.8h5.2"/>
+    <path d="M1.8 12v3M22.2 12v3"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/>
+    <path d="M9.5 20.5v-6h5v6"/>
+  </symbol>
+  <symbol id="i-spar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20 L14 10"/><path d="M20 20 L10 10"/><circle cx="12" cy="8" r="3"/>
+  </symbol>
+  <symbol id="i-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 21l1.9-5.1a8.3 8.3 0 0 1-1-4 8.4 8.4 0 0 1 8.6-8.4 8.4 8.4 0 0 1 8.5 8z"/>
+    <path d="M9 10.5h.01M14 10.5h.01"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg style="color:#fff"><use href="#i-heart"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">心动参谋</div>
+        <div class="brand-sub">Heart Tactician</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">顾问台</div>
+      <button class="nav-item active" data-view="home">
+        <svg><use href="#i-home"/></svg><span class="label">封面</span>
+      </button>
+      <button class="nav-item" data-view="chat">
+        <svg><use href="#i-chat"/></svg><span class="label">军师对谈</span>
+      </button>
+      <button class="nav-item" data-view="bot">
+        <svg><use href="#i-bot"/></svg><span class="label">AI 军师</span><span class="dot">新</span>
+      </button>
+      <button class="nav-item" data-view="practice">
+        <svg><use href="#i-spar"/></svg><span class="label">对练室</span><span class="dot">新</span>
+      </button>
+      <button class="nav-item" data-view="forge">
+        <svg><use href="#i-wand"/></svg><span class="label">话术工坊</span>
+      </button>
+      <button class="nav-item" data-view="decode">
+        <svg><use href="#i-scan"/></svg><span class="label">情绪解码</span>
+      </button>
+      <button class="nav-item" data-view="road">
+        <svg><use href="#i-map"/></svg><span class="label" data-g="navRoad">追爱路线</span>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg><use href="#i-user"/></svg><span class="label" data-g="navProfile">她的档案</span><span class="dot">记</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="today-card">
+        <div class="tc-top">
+          <h4>今日一条</h4>
+          <span class="tc-date" id="tcDate"></span>
+        </div>
+        <p id="todayTask">正在生成…</p>
+        <div class="tc-foot">
+          <button id="taskDone" class="tc-done">做完了</button>
+          <button id="taskRefresh">换一条</button>
+        </div>
+        <div class="tc-streak" id="tcStreak"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="viewTitle">军师对谈</h1>
+      <div class="hint" id="viewHint">把当时的情况说清楚，我给你能直接发出去的话</div>
+      <div class="top-right">
+        <div class="g-switch" id="gSwitch">
+          <button data-gender="m" class="active">男生</button>
+          <button data-gender="f">女生</button>
+        </div>
+        <button class="her-pill" id="herPill">
+          <span class="av" id="herAv">她</span>
+          <span id="herName">她的档案</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 封面 -->
+    <section class="view active" id="view-home">
+      <div class="cv">
+        <div class="cv-aura a1"></div>
+        <div class="cv-aura a2"></div>
+        <div class="cv-aura a3"></div>
+        <div class="cv-grain"></div>
+
+        <div class="cv-body">
+          <div class="cv-copy">
+            <div class="cv-eyebrow rv" style="--d:0">
+              <span class="pip"></span>深夜也有人回你一句
+            </div>
+
+            <h1 class="cv-title rv" style="--d:1" data-gh="cvTitle">
+              别背话术<br>
+              <span class="grad">学会接住她</span>
+            </h1>
+
+            <p class="cv-sub rv" style="--d:2" data-gh="cvSub">
+              她那句「没事」，可能是真没事，也可能是三天的冷战。<br>
+              在你按下发送之前，先替你踩一遍雷。
+            </p>
+
+            <div class="cv-actions rv" style="--d:3">
+              <button class="cta-main" id="heroEnter">
+                进入顾问台
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </button>
+              <button class="cta-ghost" id="heroPractice">先练一局</button>
+            </div>
+
+            <div class="cv-ident rv" style="--d:3">
+              <span>我是</span>
+              <button data-gender="m" class="active">男生</button>
+              <button data-gender="f">女生</button>
+            </div>
+
+            <div class="cv-stats rv" style="--d:4" id="cvStats"></div>
+          </div>
+
+          <div class="cv-visual rv" style="--d:3">
+            <div class="hv-ghost ga"></div>
+            <div class="hv-ghost gb"></div>
+
+            <div class="hv-card" id="cvCard"></div>
+          </div>
+        </div>
+
+        <div class="cv-marquee">
+          <div class="mq-track" id="mqTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 军师对谈 -->
+    <section class="view" id="view-chat">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="hero" id="chatHero">
+          <h2>把最想不通的那件事，说给我听</h2>
+          <p data-g="chatLead">我不教你套路——套路能让她点头一次，接不住第二次。我只帮你看懂对方、说对话、别做错。</p>
+          <div class="hero-cards" id="heroCards"></div>
+          <div class="hero-foot">或者，直接从下面挑一个最像你的处境</div>
+        </div>
+        <div class="chat-inner" id="chatInner"></div>
+      </div>
+      <div class="quick-bar">
+        <div class="quick-inner" id="quickChips"></div>
+      </div>
+      <div class="composer">
+        <div class="composer-inner">
+          <textarea id="chatInput" rows="1" data-ga="chatPh" placeholder="说说当时的情况，比如：约她看电影被拒绝了，她说最近有点忙…"></textarea>
+          <button class="send-btn" id="sendBtn" title="发送">
+            <svg style="color:#fff"><use href="#i-send"/></svg>
+          </button>
+        </div>
+        <div class="composer-tip">Ctrl / ⌘ + Enter 发送 · 也可以点麦克风直接说</div>
+      </div>
+    </section>
+
+    <!-- AI 军师 -->
+    <section class="view" id="view-bot">
+      <div class="bot-bar">
+        <div class="bot-status">
+          <span class="live-dot" id="botDot"></span>
+          <span id="botModeText">本地模式</span>
+        </div>
+        <div class="bot-actions">
+          <button class="mini-btn" id="botCfgBtn">连接模型</button>
+          <button class="mini-btn" id="botClearBtn">清空对话</button>
+        </div>
+      </div>
+      <div class="chat-scroll" id="botScroll">
+        <div class="chat-inner" id="botInner"></div>
+      </div>
+      <div class="composer">
+        <div class="composer-inner">
+          <textarea id="botInput" rows="1" placeholder="随便说，说得多乱都行。我会追问细节。"></textarea>
+          <button class="send-btn" id="botSend" title="发送">
+            <svg style="color:#fff"><use href="#i-send"/></svg>
+          </button>
+        </div>
+        <div class="composer-tip">Enter 发送 · Shift + Enter 换行 · 麦克风可以直接说</div>
+      </div>
+    </section>
+
+    <!-- 对练室 -->
+    <section class="view" id="view-practice">
+      <div class="scroll-area" id="pracSetupWrap">
+        <div class="page-head">
+          <h2 data-g="pracTitle">她不是标准答案</h2>
+          <p data-g="pracDesc">选一个人、一个处境，我扮演她，你练手。在这里说错不要钱——在她那儿说错才要钱。</p>
+        </div>
+
+        <div class="sec-label" data-g="pracPick">① 选一个她</div>
+        <div class="persona-grid" id="personaGrid"></div>
+
+        <div class="sec-label" style="margin-top:20px">② 选一个处境</div>
+        <div class="scene-row" id="sceneRow"></div>
+
+        <button class="btn-primary" id="pracStartBtn" style="margin-top:22px;width:100%;height:46px">开始对练 · 5 轮</button>
+        <p class="prac-note" data-g="pracNote">每轮你说一句，她按真实节奏回你。说完给你打分、指出哪句会掉分、再给一条示范。</p>
+
+        <div class="prac-rules">
+          <div><b>长度</b><span data-g="rule1">太短她没法接，太长她有压力</span></div>
+          <div><b>具体</b><span data-g="rule2">时间、地点、细节，永远比形容词管用</span></div>
+          <div><b>来回</b><span data-g="rule3">只讲自己是独白，只问她是面试</span></div>
+        </div>
+      </div>
+
+      <div class="prac-stage" id="pracStage">
+        <div class="prac-head">
+          <div class="prac-who">
+            <span class="prac-av" id="pracAv">满</span>
+            <div class="prac-meta">
+              <b id="pracName">小满</b>
+              <i id="pracTag">慢热型</i>
+            </div>
+          </div>
+          <div class="prac-right">
+            <span class="prac-progress" id="pracProgress">1 / 5</span>
+            <button class="mini-btn" id="pracQuit">结束</button>
+          </div>
+        </div>
+        <div class="chat-scroll" id="pracScroll">
+          <div class="chat-inner" id="pracLog"></div>
+        </div>
+        <div class="composer">
+          <div class="composer-inner">
+            <button class="mini-btn" id="pracHint" style="flex:none;height:44px">想不出来</button>
+            <textarea id="pracInput" rows="1" data-ga="pracPh" placeholder="你真正会发出去的那句…"></textarea>
+            <button class="send-btn" id="pracSend" title="发送">
+              <svg style="color:#fff"><use href="#i-send"/></svg>
+            </button>
+          </div>
+          <div class="composer-tip">Enter 发送 · 也可以按住麦克风说，照样算数</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 话术工坊 -->
+    <section class="view" id="view-forge">
+      <div class="scroll-area">
+        <div class="wrap">
+          <div class="page-head">
+            <h2>话术工坊</h2>
+            <p>选一个场景，再选你要的语气。所有话术都可以直接改成你自己的说话方式发出去。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:18px">
+            <div class="field">
+              <label>场景</label>
+              <div class="scene-grid" id="forgeScenes"></div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>语气</label>
+              <div class="tone-row" id="forgeTones"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;margin-bottom:14px">
+              <div style="flex:1">
+                <div class="sec-label" style="margin:0">推荐话术 · 点文本复制</div>
+              </div>
+              <button class="btn-ghost" id="forgeAgain">随机复制一条</button>
+            </div>
+            <div class="result-stack" id="forgeResults"></div>
+            <div id="forgeAvoid" style="margin-top:16px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 情绪解码 -->
+    <section class="view" id="view-decode">
+      <div class="scroll-area">
+        <div class="wrap">
+          <div class="page-head">
+            <h2>情绪解码</h2>
+            <p>一句话能读，一整段也能读。把整段对话贴进来，我逐句告诉你——对方读到这句时，脑子里在想什么。</p>
+          </div>
+
+          <div class="seg" id="decodeTabs">
+            <button class="seg-btn active" data-mode="thread">对话复盘</button>
+            <button class="seg-btn" data-mode="read">读单句</button>
+            <button class="seg-btn" data-mode="check">发前检查</button>
+          </div>
+
+          <div class="card">
+            <div class="decode-input" id="decodeInputRow">
+              <textarea id="decodeInput" placeholder="粘贴她发来的消息，例如：随便你吧，我困了"></textarea>
+              <button class="btn-primary btn-run" id="decodeBtn">解码</button>
+            </div>
+            <div class="thread-hint" id="threadHint" hidden>
+              一行一句，用「我：」「她：」开头。直接复制聊天记录也行——认不出的句子会接在上一条后面。
+            </div>
+            <div style="margin-top:12px;display:flex;gap:7px;flex-wrap:wrap" id="decodeSamples"></div>
+          </div>
+
+          <div class="decode-result" id="decodeResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 追爱路线 -->
+    <section class="view" id="view-road">
+      <div class="scroll-area">
+        <div class="wrap">
+          <div class="page-head">
+            <h2 data-g="roadTitle">追爱路线图</h2>
+            <p data-g="roadDesc">四个阶段。别跳关——大多数失败不是不够努力，是阶段错了、动作太早。</p>
+          </div>
+          <div class="card temp-card">
+            <div class="temp-head">
+              <div class="sec-label" style="margin:0">关系温度计</div>
+              <div class="temp-now"><b id="tempNow">—</b><span id="tempDelta"></span></div>
+            </div>
+            <div class="temp-chart" id="tempChart"></div>
+            <div class="temp-ask">
+              <span>今天怎么样</span>
+              <div class="temp-btns" id="tempBtns">
+                <button data-v="20">凉</button>
+                <button data-v="40">有点凉</button>
+                <button data-v="60">一般</button>
+                <button data-v="80">不错</button>
+                <button data-v="100">很好</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="road" id="roadList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 她的档案 -->
+    <section class="view" id="view-profile">
+      <div class="scroll-area">
+        <div class="wrap">
+          <div class="page-head">
+            <h2 data-g="profileTitle">她的档案</h2>
+            <p data-g="profileDesc">记下来的细节，就是这个 App 最值钱的地方。聊天时我会自动带上她的名字和喜好。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="profile-grid">
+              <div class="p-field">
+                <label data-g="lblName">怎么称呼她</label>
+                <input class="input-line" id="pName" data-ga="phName" placeholder="她的名字或昵称">
+              </div>
+              <div class="p-field">
+                <label>生日</label>
+                <input class="input-line" id="pBirth" placeholder="例如 03-14（农历请标注）">
+              </div>
+              <div class="p-field">
+                <label data-g="lblLikes">她喜欢什么</label>
+                <input class="input-line" id="pLikes" placeholder="食物、颜色、花、音乐…">
+              </div>
+              <div class="p-field">
+                <label data-g="lblDislikes">她讨厌什么</label>
+                <input class="input-line" id="pDislikes" placeholder="迟到、烟味、被人指挥…">
+              </div>
+              <div class="p-field full">
+                <label data-g="lblRecent">最近她提过的事</label>
+                <input class="input-line" id="pRecent" placeholder="例如：下周三部门述职、想去看那个展、家里猫生病了">
+              </div>
+              <div class="p-field full">
+                <label data-g="lblStage">你们现在到哪一步了</label>
+                <select class="input-line" id="pStage">
+                  <option value="0">刚认识，还没怎么聊</option>
+                  <option value="1">聊得来，还没单独见过</option>
+                  <option value="2">见过面，有点暧昧</option>
+                  <option value="3">在一起了</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:18px;display:flex;align-items:center">
+              <button class="btn-primary" id="pSave">保存档案</button>
+              <span class="save-hint" id="pSaved">已保存</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="sec-label" style="margin-bottom:12px" data-g="favTitle">她的小本本</div>
+            <div class="fav-list" id="favList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="llmModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>连接你的模型</h3>
+      <button class="modal-x" id="llmClose" aria-label="关闭">×</button>
+    </div>
+    <p class="modal-desc">
+      填一个<strong>兼容 OpenAI 协议</strong>的接口，AI 军师就会从「本地模式」切换到「真模型」。
+      配置只存在你这台电脑的浏览器里，不会发到任何别处。
+    </p>
+
+    <div class="field">
+      <label>接口地址</label>
+      <input class="input-line" id="llmBase" placeholder="https://api.deepseek.com/v1">
+    </div>
+    <div class="field">
+      <label>模型名</label>
+      <input class="input-line" id="llmModel" placeholder="deepseek-chat">
+    </div>
+    <div class="field">
+      <label>API Key</label>
+      <input class="input-line" id="llmKey" type="password" placeholder="sk-...">
+    </div>
+
+    <div class="modal-tip" id="llmTip">
+      支持 DeepSeek、Moonshot、通义、智谱，以及各类 OpenAI 中转。
+      如果提示跨域失败，说明该地址不允许浏览器直连，换一个支持 CORS 的中转地址即可。
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-ghost" id="llmReset">回到本地</button>
+      <div style="flex:1"></div>
+      <button class="btn-ghost" id="llmTest">测试连接</button>
+      <button class="btn-primary" id="llmSave">保存并启用</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

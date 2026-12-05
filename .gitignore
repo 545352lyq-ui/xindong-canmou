@@ -1,0 +1,22 @@
+# 依赖与产物
+node_modules/
+build/
+dist/
+
+# 本地工作区
+.workbuddy/
+.DS_Store
+Thumbs.db
+*.log
+
+# 宣传视频与合成音轨体积较大，不入库（可用 video-kit/ 自行生成）
+*.mp4
+*.wav
+video-kit/bgm-piano.mp3
+video-kit/shots/
+
+# 截图脚本的临时文件
+assets/.*.html
+
+# 宣传片配乐为生成产物
+*.mp3
