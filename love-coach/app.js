@@ -222,14 +222,20 @@
     scrollChat();
   }
 
-  function pushBot(html) {
+  function pushBot(html, opt) {
+    opt = opt || {};
     const div = document.createElement('div');
     div.className = 'msg bot';
     div.innerHTML =
       '<div class="avatar">' + ICON.bot + '</div>' +
       '<div class="bubble-col">' + html + '</div>';
+    const col = div.querySelector('.bubble-col');
+    const txt = readTextOf(col);
+    const b = txt ? speakRow(col, txt, !!(txt.length > 110 && col.querySelector('.coach'))) : null;
+    if (b) voxHintOnce();
     chatInner.appendChild(div);
     scrollChat();
+    if (!opt.silent) Vox.auto(txt, b);
     return div;
   }
 
@@ -413,7 +419,7 @@
         chips += '<button class="chip" data-jump="' + m.scene.id + '">' + esc(m.scene.name) + '</button>';
       });
       pushBot('<div style="font-size:12px;color:#A0918A;margin-bottom:7px">你可能也在问：</div>' +
-        '<div style="display:flex;gap:7px;flex-wrap:wrap">' + chips + '</div>');
+        '<div style="display:flex;gap:7px;flex-wrap:wrap">' + chips + '</div>', { silent: true });
     }
   }
 
@@ -711,6 +717,27 @@
       '</div>';
   }
 
+  /* 解码结果顶部的「听这一段」 */
+  function attachResultSpeak(box) {
+    const old = box.querySelector('.rd-bar');
+    if (old) old.remove();
+    const txt = readTextOf(box);
+    if (!txt || txt.length < 6) return;
+    const bar = document.createElement('div');
+    bar.className = 'rd-bar';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'speak-btn';
+    b.dataset.label = '听这一段';
+    b.innerHTML = '<svg><use href="#i-voice"/></svg><span>听这一段</span>';
+    b.addEventListener('click', () => {
+      if (b.classList.contains('on')) { Vox.stop(); return; }
+      Vox.speak(txt, { btn: b });
+    });
+    bar.appendChild(b);
+    box.insertBefore(bar, box.firstChild);
+  }
+
   function decode() {
     const raw = $('#decodeInput').value.trim();
     const box = $('#decodeResult');
@@ -725,6 +752,7 @@
 
     if (decodeMode === 'thread') {
       box.innerHTML = decodeThread(raw);
+      attachResultSpeak(box);
       requestAnimationFrame(() => {
         const sc = box.closest('.scroll-area');
         if (!sc) return;
@@ -734,6 +762,7 @@
       return;
     }
     box.innerHTML = decodeMode === 'read' ? decodeRead(raw) : decodeCheck(raw);
+    attachResultSpeak(box);
   }
 
   function decodeHintText(m) {
@@ -1565,7 +1594,8 @@
     return div.querySelector('.bubble');
   }
 
-  function typeOut(bubble, text, done) {
+  function typeOut(bubble, text, done, opt) {
+    opt = opt || {};
     let i = 0;
     const step = Math.max(3, Math.ceil(text.length / 70));
     const timer = setInterval(() => {
@@ -1576,6 +1606,10 @@
         clearInterval(timer);
         bubble.innerHTML = mdToHtml(text);
         scrollBot();
+        const col = bubble.parentNode;
+        let b = null;
+        if (col && !col.querySelector('.speak-btn')) b = speakRow(col, text, !!(text.length > 110 && col.querySelector('.coach')));
+        if (!opt.silent) Vox.auto(text, b || (col && col.querySelector('.speak-btn')));
         if (done) done();
       }
     }, 20);
@@ -1821,6 +1855,11 @@
         });
         bubble.innerHTML = mdToHtml(acc) + (acc ? '' : '（模型没有返回内容，检查一下模型名对不对）');
         botHistory.push({ role: 'assistant', content: acc });
+        if (acc) {
+          const txt = readTextOf(bubble);
+          const b = speakRow(bubble.parentNode, txt);
+          Vox.auto(txt, b);
+        }
       } else {
         const reply = localAnswer(v);
         botHistory.push({ role: 'assistant', content: reply });
@@ -1866,12 +1905,14 @@
     if (hasLLM()) {
       intro = '连上了 ' + llmCfg.model + '。' +
         (p ? '「' + p + '」的档案我也带着。' : '') +
-        '\n\n这次对话我会一直记着，你可以从任何一段说起——不用从头讲。';
+        '\n\n这次对话我会一直记着，你可以从任何一段说起——不用从头讲。' +
+        '\n\n也可以点右上角「语音通话」，直接对着说，我念给你听。';
     } else {
       intro = '我是 AI 军师。和「军师对谈」不一样，这里可以随便聊，说得多乱都行。\n\n' +
         '**现在跑在本地模式**\n' +
         '我能听懂 18 类常见局面，会追问细节，也会记住这次对话。' +
         '想让我更聪明，点右上角「连接模型」，填一个你自己的 API 就行。\n\n' +
+        '也可以点「语音通话」，直接对着说，我念给你听。\n\n' +
         '先从哪儿说起？';
     }
 
@@ -2192,8 +2233,12 @@
     const div = document.createElement('div');
     div.className = 'msg bot';
     div.innerHTML = '<div class="avatar">' + ICON.bot + '</div><div class="bubble-col">' + html + '</div>';
+    const col = div.querySelector('.bubble-col');
+    const txt = readTextOf(col);
+    const b = txt ? speakRow(col, txt, !!(txt.length > 110 && col.querySelector('.coach'))) : null;
     log.appendChild(div);
     pracScroll();
+    Vox.auto(txt, b);
     return div;
   }
 
@@ -2209,8 +2254,11 @@
         '<div class="avatar">' + esc(prac.persona.av) + '</div>' +
         '<div class="bubble-col"><div class="bubble">' + esc(text) + '</div></div>';
     }
+    const col = div.querySelector('.bubble-col');
+    const b = text ? speakRow(col, text) : null;
     log.appendChild(div);
     pracScroll();
+    if (text) Vox.auto(text, b);
   }
 
   function pracPushUser(text) {
@@ -2544,6 +2592,9 @@
     myGender = g === 'f' ? 'f' : 'm';
     writeJSON(KEY_GENDER, myGender);
 
+    if (callOn) callStop(true);
+    Vox.stop();
+
     const F = isF();
     SCENES = F ? SCENES_F : SCENES_M;
     PATTERNS = F ? PATTERNS_F : PATTERNS_M;
@@ -2607,6 +2658,274 @@
     applyGender(b.dataset.gender);
     toast(isF() ? '已切换到女生视角' : '已切换到男生视角');
   });
+
+  /* ---------- 朗读：把回答念出来 ---------- */
+  const KEY_VOX = 'xt_voice_out_v1';
+  const SYN = window.speechSynthesis || null;
+
+  const Vox = {
+    on: readJSON(KEY_VOX, false) === true,
+    voice: null,
+    local: null,
+    fell: false,
+    queue: [],
+    pending: [],
+    idx: 0,
+    cur: null,
+    timer: null,
+    cb: null,
+    btn: null,
+    rate: 1.03,
+
+    boot() {
+      if (!SYN) return;
+      const load = () => {
+        const all = (SYN.getVoices() || []).slice();
+        if (!all.length) return;
+        const zh = all.filter(v => /^zh/i.test(v.lang || ''));
+        const pool = zh.length ? zh : all;
+        const rank = v => {
+          const n = String(v.name || '').toLowerCase();
+          const l = String(v.lang || '').toLowerCase().replace('_', '-');
+          let s = 0;
+          if (l === 'zh-cn') s += 8;
+          else if (l.indexOf('zh-cn') === 0) s += 4;
+          if (/natural|online/.test(n)) s += 9;
+          if (/xiaoxiao|晓晓/.test(n)) s += 6;
+          if (/xiaoyi|晓伊|huihui|yaoyao|tingting|meijia|female/.test(n)) s += 2;
+          if (v.localService) s += 2;
+          if (/yunxi|yunjian|yunyang|kangkang|male/.test(n)) s -= 6;
+          return s;
+        };
+        pool.sort((a, b) => rank(b) - rank(a));
+        this.voice = pool[0] || null;
+        this.local = pool.find(v => v.localService && /^zh-cn/i.test(v.lang || '')) || null;
+      };
+      load();
+      try { SYN.addEventListener('voiceschanged', load); }
+      catch (e) { SYN.onvoiceschanged = load; }
+    },
+
+    /* 去掉标记符号，只留能念出来的字 */
+    clean(s) {
+      return String(s == null ? '' : s)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\*\*|__|[*#`>|]/g, '')
+        .replace(/^[ \t]*[-·•][ \t]*/gm, '')
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, '')
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\s*[\r\n]+\s*/g, '\n')
+        .replace(/\n{2,}/g, '\n')
+        .trim();
+    },
+
+    /* 按句切开，长句再按逗号切，短句合并 */
+    chunks(t) {
+      const raw = String(t).split(/(?<=[。！？!?；;…\n])/);
+      const out = [];
+      let buf = '';
+      const push = piece => {
+        if (buf && (buf + piece).length > 62) { out.push(buf); buf = ''; }
+        buf += piece;
+      };
+      raw.forEach(s => {
+        const x = s.trim();
+        if (!x) return;
+        if (x.length > 70) {
+          x.split(/(?<=[，,、：:])/).forEach(y => {
+            const z = y.trim();
+            if (z) push(z);
+          });
+        } else {
+          push(x);
+        }
+      });
+      if (buf) out.push(buf);
+      return out.length ? out : [t];
+    },
+
+    busy() { return !!this.cb; },
+
+    paintBtn(b, on) {
+      if (!b) return;
+      const sp = b.querySelector('span');
+      if (sp) sp.textContent = on ? '停止' : (b.dataset.label || '听');
+      const use = b.querySelector('use');
+      if (use) use.setAttribute('href', on ? '#i-stop' : '#i-voice');
+    },
+
+    paint(btn) {
+      if (this.btn && this.btn !== btn) {
+        this.btn.classList.remove('on');
+        this.paintBtn(this.btn, false);
+      }
+      this.btn = btn || null;
+      if (btn) { btn.classList.add('on'); this.paintBtn(btn, true); }
+      const sw = $('#voxSwitch');
+      if (sw) sw.classList.toggle('speaking', !!btn);
+    },
+
+    stop(hard) {
+      clearTimeout(this.timer);
+      this.queue = [];
+      this.idx = 0;
+      this.cur = null;
+      this.cb = null;
+      if (hard !== false) this.pending = [];
+      if (SYN) { try { SYN.cancel(); } catch (e) {} }
+      this.paint(null);
+    },
+
+    speak(text, opt) {
+      opt = opt || {};
+      if (!SYN) {
+        toast('这个浏览器不支持朗读，换成 Edge 或 Chrome');
+        if (opt.onEnd) opt.onEnd();
+        return;
+      }
+      this.stop();
+      const t = this.clean(text);
+      if (!t) { if (opt.onEnd) opt.onEnd(); return; }
+      this.queue = this.chunks(t);
+      this.idx = 0;
+      this.cb = opt;
+      this.paint(opt.btn || null);
+      // cancel 之后立刻 speak 在部分浏览器会被丢掉，让出 90ms
+      const self = this;
+      setTimeout(() => { if (self.cb === opt) self.next(); }, 90);
+    },
+
+    next() {
+      if (this.idx >= this.queue.length) { this.finish(); return; }
+      const s = this.queue[this.idx++];
+      const u = new SpeechSynthesisUtterance(s);
+      try {
+        if (this.voice) { u.voice = this.voice; u.lang = this.voice.lang; }
+        else u.lang = 'zh-CN';
+      } catch (e) {
+        this.voice = null;
+        try { u.voice = null; } catch (e2) {}
+        u.lang = 'zh-CN';
+      }
+      u.rate = this.rate;
+      u.pitch = 1.02;
+      u.volume = 1;
+
+      const me = u;
+      u.onstart = () => {
+        if (this.cb && this.cb.onSay) this.cb.onSay(s, this.idx - 1, this.queue.length);
+      };
+      u.onend = () => {
+        if (this.cur !== me) return;
+        this.cur = null;
+        clearTimeout(this.timer);
+        this.next();
+      };
+      u.onerror = e => {
+        if (this.cur !== me) return;
+        const k = e && e.error;
+        if (k === 'interrupted' || k === 'canceled') return;
+        this.cur = null;
+        clearTimeout(this.timer);
+        // 在线自然语音断了，退回本地语音把这句重说一遍
+        if (!this.fell && this.voice && !this.voice.localService && this.local) {
+          this.fell = true;
+          this.voice = this.local;
+          this.idx = Math.max(0, this.idx - 1);
+        }
+        this.next();
+      };
+
+      this.cur = me;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => {
+        if (this.cur !== me) return;
+        this.cur = null;
+        this.next();
+      }, Math.max(2200, s.length * 250));
+
+      try { SYN.speak(me); }
+      catch (e) {
+        this.cur = null;
+        this.next();
+      }
+    },
+
+    finish() {
+      clearTimeout(this.timer);
+      const cb = this.cb;
+      this.cb = null;
+      this.cur = null;
+      this.queue = [];
+      this.idx = 0;
+      if (this.pending.length) {
+        const nx = this.pending.shift();
+        this.speak(nx.text, nx.opt);
+        return;
+      }
+      this.paint(null);
+      if (cb && cb.onEnd) cb.onEnd();
+    },
+
+    /* 自动播报：正在说的时候排队，不打断 */
+    auto(text, btn) {
+      if (!this.on || !SYN) return;
+      const t = this.clean(text);
+      if (!t) return;
+      if (this.busy()) { this.pending.push({ text: t, opt: { btn: btn } }); return; }
+      this.speak(t, { btn: btn });
+    }
+  };
+
+  const KEY_VOX_HINT = 'xt_vox_hint_v1';
+
+  function voxHintOnce() {
+    if (Vox.on) return;
+    if (readJSON(KEY_VOX_HINT, false)) return;
+    writeJSON(KEY_VOX_HINT, true);
+    setTimeout(() => {
+      toast('想听答案？点气泡下面的「听」，顶栏「朗读」可以一直开着');
+    }, 1500);
+  }
+
+  /* 把一段 HTML 变成能念的文字（去掉按钮、标签、表情） */
+  function readTextOf(el) {
+    if (!el) return '';
+    const c = el.cloneNode(true);
+    c.querySelectorAll('button,.chip,.speak-row,.typing,.mic-btn,script,style,[data-copy],[data-act],[data-jump]')
+      .forEach(n => n.remove());
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  /* 在气泡下挂一个「听」按钮 */
+  function speakRow(col, text, atTop) {
+    const t = String(text || '').trim();
+    if (!col || !t) return null;
+    const row = document.createElement('div');
+    row.className = 'speak-row' + (atTop ? ' top' : '');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'speak-btn';
+    b.title = '把这段念出来';
+    if (atTop) b.dataset.label = '听全文';
+    b.innerHTML = '<svg><use href="#i-voice"/></svg><span>' + (atTop ? '听全文' : '听') + '</span>';
+    b.addEventListener('click', () => {
+      if (b.classList.contains('on')) { Vox.stop(); return; }
+      Vox.speak(t, { btn: b });
+    });
+    row.appendChild(b);
+    if (atTop) col.insertBefore(row, col.firstChild);
+    else col.appendChild(row);
+    return b;
+  }
+
+  function syncVoxSwitch() {
+    const b = $('#voxSwitch');
+    if (!b) return;
+    b.classList.toggle('on', Vox.on);
+    b.querySelector('use').setAttribute('href', Vox.on ? '#i-voice' : '#i-voice-off');
+    b.title = Vox.on ? '自动朗读已开 · 点一下关掉' : '把回答念出来';
+  }
 
   /* ---------- 语音输入 ---------- */
   const SR_API = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2816,12 +3135,419 @@
     });
   }
 
+  /* ---------- 语音通话（像打个电话那样聊） ---------- */
+  const callEl = $('#call');
+  const callPill = $('#callPill');
+  const callBtn = $('#botCallBtn');
+  const callMute = $('#callMuteBtn');
+  const callBreak = $('#callBreakBtn');
+  const callHang = $('#callHangBtn');
+  const callStateEl = $('#callState');
+  const callMeEl = $('#callMe');
+  const callAIEl = $('#callAI');
+
+  let callOn = false;
+  let callMuted = false;
+  let callPhase = 'idle';
+  let callRec = null;
+  let callText = '';
+  let callSil = null;
+  let callHold = true;
+  let callNo = 0;
+  let callT0 = 0;
+  let callTick = null;
+  let callIdle = null;
+
+  const CALL_TIP = {
+    connecting: '正在接通…',
+    listening: '我在听，慢慢说',
+    hearing: '听到了，继续说',
+    thinking: '让我想一下…',
+    speaking: '正在说',
+    muted: '已静音，点一下麦克风继续',
+    idle: ''
+  };
+
+  const CALL_PILL = {
+    connecting: '接通中',
+    listening: '在听',
+    hearing: '在听',
+    thinking: '思考中',
+    speaking: '在说',
+    muted: '已静音'
+  };
+
+  function callPhaseSet(p, txt) {
+    callPhase = p;
+    callEl.dataset.phase = p;
+    if (callStateEl) {
+      callStateEl.textContent = txt == null ? (CALL_TIP[p] || '') : txt;
+      callStateEl.classList.toggle('err', p === 'error');
+    }
+    const label = callBreak.querySelector('span');
+    if (label) label.textContent = p === 'speaking' ? '插话' : '说完了';
+    const use = callBreak.querySelector('use');
+    if (use) use.setAttribute('href', p === 'speaking' ? '#i-voice' : '#i-check');
+    if (callPill.classList.contains('on')) {
+      $('#callPillTxt').textContent = CALL_PILL[p] || '通话中';
+    }
+  }
+
+  function callTimer() {
+    const s = Math.max(0, Math.floor((Date.now() - callT0) / 1000));
+    $('#callTimer').textContent =
+      String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function callRecKill() {
+    const r = callRec;
+    callRec = null;
+    if (!r) return;
+    try {
+      r.onresult = null; r.onerror = null; r.onend = null;
+      r.abort();
+    } catch (e) {}
+  }
+
+  /* 打开麦克风持续听；base 是已经确定的文字，断了重开时接着累加 */
+  function callMic(base) {
+    if (!callOn || callMuted) return;
+    callRecKill();
+    callHold = false;
+
+    const no = ++callNo;
+    const r = new SR_API();
+    callRec = r;
+    r.lang = 'zh-CN';
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+
+    let final = base || '';
+
+    r.onresult = e => {
+      if (callRec !== r || no !== callNo) return;
+      let tail = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        const one = res[0] ? res[0].transcript : '';
+        if (res.isFinal) final += one;
+        else tail += one;
+      }
+      callText = (final + tail).replace(/\s+/g, ' ').trim();
+      if (!callText) return;
+      callMeEl.textContent = callText;
+      if (callPhase !== 'hearing') callPhaseSet('hearing');
+      clearTimeout(callIdle);
+      clearTimeout(callSil);
+      callSil = setTimeout(callCommit, 1250);
+    };
+
+    r.onerror = e => {
+      if (callRec !== r || no !== callNo) return;
+      const k = e.error;
+      if (k === 'no-speech' || k === 'aborted') return;
+      if (k === 'not-allowed' || k === 'service-not-allowed') {
+        callPhaseSet('error', '麦克风被挡住了，允许之后再打给我');
+        toast('麦克风权限没打开。点地址栏左边的图标，允许麦克风再试');
+        callStop(true);
+        return;
+      }
+      if (k === 'network') { callPhaseSet('error', '语音识别连不上，稍等一下'); return; }
+      if (k === 'audio-capture') { callPhaseSet('error', '没找到麦克风设备'); return; }
+    };
+
+    r.onend = () => {
+      if (callRec !== r || no !== callNo) return;
+      if (!callOn || callHold || callMuted) return;
+      if (callPhase !== 'listening' && callPhase !== 'hearing') return;
+      const keep = callText;
+      setTimeout(() => {
+        if (callOn && callRec === r && !callHold && !callMuted &&
+            (callPhase === 'listening' || callPhase === 'hearing')) {
+          callMic(keep);
+        }
+      }, 240);
+    };
+
+    clearTimeout(callIdle);
+    callIdle = setTimeout(() => {
+      if (callOn && !callMuted && callPhase === 'listening') {
+        callPhaseSet('listening', '我还在，慢慢组织语言');
+      }
+    }, 14000);
+
+    try { r.start(); }
+    catch (e) {
+      setTimeout(() => { if (callOn && callRec === r) callMic(final); }, 400);
+    }
+  }
+
+  function callListen() {
+    if (!callOn || callMuted) return;
+    callText = '';
+    callPhaseSet('listening');
+    callMic('');
+  }
+
+  /* 用户说完了 */
+  function callCommit() {
+    if (!callOn) return;
+    const t = String(callText || '').trim();
+    clearTimeout(callSil);
+    callHold = true;
+    callRecKill();
+    if (t.replace(/[，。！？、,.!?\s]/g, '').length < 2) { callListen(); return; }
+    callMeEl.textContent = t;
+    callAsk(t);
+  }
+
+  function callCapReset() {
+    callAIEl.innerHTML = '';
+    callAIEl.scrollTop = 0;
+  }
+
+  function callCapWrite(text, streaming) {
+    if (streaming) {
+      callAIEl.textContent = text;
+    }
+    callAIEl.scrollTop = callAIEl.scrollHeight;
+  }
+
+  async function callAsk(t) {
+    callPhaseSet('thinking');
+    callCapReset();
+    botPushUser(t);
+    botHistory.push({ role: 'user', content: t });
+    if (botHistory.length > 24) botHistory = botHistory.slice(-24);
+
+    let acc = '';
+    let bubble = null;
+
+    try {
+      if (hasLLM()) {
+        bubble = botPushAI('<div class="typing"><i></i><i></i><i></i></div>');
+        const talkSys = buildSystem() +
+          '\n\n【注意：现在是在打电话】对方是用嘴说的，你也只能用嘴回答。' +
+          '要求：口语，短句，总共不超过 90 个字，最多 3 句话；' +
+          '不要分点、不要小标题、不要「第一步第二步」、不要括号里的补充说明、不要表情符号。' +
+          '先给结论，再给一句能直接说出口的话。';
+        await streamLLM([{ role: 'system', content: talkSys }].concat(botHistory), chunk => {
+          acc += chunk;
+          bubble.innerHTML = mdToHtml(acc) + '<span class="ai-typing-cursor"></span>';
+          callCapWrite(acc, true);
+        });
+        bubble.innerHTML = mdToHtml(acc);
+        if (!acc.trim()) acc = '模型这次没说话，你再说一遍，我重新接。';
+      } else {
+        acc = localAnswer(t);
+        bubble = botPushAI(mdToHtml(acc));
+      }
+    } catch (err) {
+      const m = String(err && err.message ? err.message : err);
+      let hint = '模型没连上，我先用本地的方式答你。';
+      if (m.indexOf('HTTP 401') === 0) hint = 'Key 不对，先换一个能用的 Key。';
+      else if (m.indexOf('HTTP 404') === 0) hint = '模型名或地址不对，回头在设置里改一下。';
+      else if (m.indexOf('HTTP 429') === 0) hint = '额度不够或者太频繁了。';
+      acc = localAnswer(t);
+      bubble = botPushAI(mdToHtml('**' + hint + '**\n' + acc));
+      acc = hint + acc;
+    }
+
+    if (!callOn) return;
+    if (bubble) speakRow(bubble.parentNode, readTextOf(bubble));
+    botHistory.push({ role: 'assistant', content: acc });
+    botBusy = false;
+    syncBotMode();
+    callSay(acc);
+  }
+
+  /* 念出来，同时把字幕一句一句推上去 */
+  function trimTalk(text, max) {
+    const t = String(text || '').replace(/[#*>`]/g, '').replace(/\n+/g, ' ').trim();
+    if (t.length <= max) return t;
+    const sents = t.split(/(?<=[。！？!?；;])/);
+    let out = '';
+    for (const s of sents) {
+      if ((out + s).length > max) break;
+      out += s;
+    }
+    return out || t.slice(0, max);
+  }
+
+  function callSay(text) {
+    const body = trimTalk(text, 320);
+    if (!body) { callListen(); return; }
+
+    callPhaseSet('speaking');
+    callCapReset();
+
+    const line = document.createElement('div');
+    line.className = 'cc-s';
+    callAIEl.appendChild(line);
+
+    // 没有语音合成就只能看字幕，也照样往下走
+    if (!SYN) {
+      line.textContent = body;
+      setTimeout(() => { if (callOn) callListen(); }, 1400);
+      return;
+    }
+
+    let spoke = false;
+    setTimeout(() => {
+      if (!spoke && callOn && !callAIEl.textContent.trim()) callAIEl.textContent = body;
+    }, 900);
+
+    Vox.speak(body, {
+      onSay: s => {
+        spoke = true;
+        const last = callAIEl.lastElementChild;
+        if (last && last.textContent.trim()) {
+          last.classList.add('past');
+          const nx = document.createElement('div');
+          nx.className = 'cc-s';
+          nx.textContent = s;
+          callAIEl.appendChild(nx);
+        } else if (last) {
+          last.textContent = s;
+        }
+        callAIEl.scrollTop = callAIEl.scrollHeight;
+      },
+      onEnd: () => {
+        if (!callOn) return;
+        if (callMuted) { callPhaseSet('muted'); return; }
+        callListen();
+      }
+    });
+  }
+
+  function callStart() {
+    if (!SR_API) { toast('这个浏览器不支持语音通话，换成 Edge 或 Chrome'); return; }
+    if (callOn) { callShow(true); return; }
+
+    callOn = true;
+    callMuted = false;
+    callText = '';
+    callHold = true;
+    callRecKill();
+    callEl.classList.add('on');
+    callPill.classList.remove('on');
+    document.body.classList.add('call-mode');
+
+    callMute.classList.remove('off');
+    callMute.querySelector('span').textContent = '静音';
+    callMute.querySelector('use').setAttribute('href', '#i-mic-off');
+    callMeEl.textContent = '直接说就行，我在听';
+    callCapReset();
+    $('#callWho').textContent = '心动参谋';
+
+    callT0 = Date.now();
+    $('#callTimer').textContent = '00:00';
+    clearInterval(callTick);
+    callTick = setInterval(callTimer, 1000);
+
+    const name = (profile.name || '').trim();
+    const hello = hasLLM()
+      ? '喂，我在。' + (name ? '「' + name + '」的事我都记着。' : '') + '有什么想不通的，直接说，别在脑子里彩排。'
+      : '喂，我在。现在是本地模式，也能聊。有什么想不通的，直接说，别在脑子里彩排。';
+
+    callPhaseSet('connecting');
+    callSay(hello);
+  }
+
+  function callStop(silent) {
+    const was = callOn;
+    callOn = false;
+    callHold = true;
+    clearTimeout(callSil);
+    clearInterval(callTick);
+    callRecKill();
+    clearTimeout(callIdle);
+    Vox.stop();
+    callEl.classList.remove('on');
+    callEl.dataset.phase = '';
+    callPill.classList.remove('on');
+    document.body.classList.remove('call-mode');
+    callPhase = 'idle';
+    if (was && !silent) toast('通话结束 · 刚才说的都在聊天记录里');
+  }
+
+  function callShow(show) {
+    if (show) {
+      callEl.classList.add('on');
+      callPill.classList.remove('on');
+    } else {
+      callEl.classList.remove('on');
+      if (callOn) callPill.classList.add('on');
+    }
+  }
+
+  function callMuteToggle() {
+    callMuted = !callMuted;
+    callMute.classList.toggle('off', callMuted);
+    callMute.querySelector('span').textContent = callMuted ? '已静音' : '静音';
+    callMute.querySelector('use').setAttribute('href', callMuted ? '#i-mic' : '#i-mic-off');
+
+    if (callMuted) {
+      callHold = true;
+      callRecKill();
+      clearTimeout(callSil);
+      if (callPhase !== 'speaking' && callPhase !== 'thinking') callPhaseSet('muted');
+    } else if (callPhase === 'muted') {
+      callListen();
+    }
+  }
+
+  function callInterrupt() {
+    if (callPhase === 'speaking') {
+      Vox.stop();
+      callListen();
+      return;
+    }
+    if (callPhase === 'listening' || callPhase === 'hearing') callCommit();
+  }
+
+  function initCall() {
+    if (!callEl || !callBtn) return;
+
+    callBtn.addEventListener('click', callStart);
+    callHang.addEventListener('click', () => callStop());
+    callMute.addEventListener('click', callMuteToggle);
+    callBreak.addEventListener('click', callInterrupt);
+    $('#callMiniBtn').addEventListener('click', () => callShow(false));
+    callPill.addEventListener('click', () => callShow(true));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && callOn) callShow(false);
+    });
+  }
+
   function init() {
     applyGender(myGender);
     bootBot();
     syncBotMode();
     fillProfile();
     initVoice();
+
+    Vox.boot();
+    syncVoxSwitch();
+    initCall();
+
+    const vs = $('#voxSwitch');
+    if (vs) {
+      vs.addEventListener('click', () => {
+        Vox.on = !Vox.on;
+        writeJSON(KEY_VOX, Vox.on);
+        syncVoxSwitch();
+        if (!Vox.on) {
+          Vox.stop();
+          toast('自动朗读已关 · 想听时点每条下面的「听」');
+          return;
+        }
+        Vox.speak('好，以后每个回答，我都念给你听。', {});
+        toast('自动朗读已开 · 每条回答都会念出来');
+      });
+    }
   }
 
   init();

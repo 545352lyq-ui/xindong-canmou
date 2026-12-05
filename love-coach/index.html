@@ -50,6 +50,33 @@
     <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 21l1.9-5.1a8.3 8.3 0 0 1-1-4 8.4 8.4 0 0 1 8.6-8.4 8.4 8.4 0 0 1 8.5 8z"/>
     <path d="M9 10.5h.01M14 10.5h.01"/>
   </symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.6h3.2L12 5.4v13.2L7.2 14.4H4z"/>
+    <path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.7 7.7 0 0 1 0 10.8"/>
+  </symbol>
+  <symbol id="i-voice-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.6h3.2L12 5.4v13.2L7.2 14.4H4z"/>
+    <path d="M16 9.4l4.6 5.2M20.6 9.4L16 14.6"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.6 3.6h3.1l1.6 4-2 1.5a11.4 11.4 0 0 0 5.6 5.6l1.5-2 4 1.6v3.1a2.4 2.4 0 0 1-2.6 2.4C10.8 19.4 4.6 13.2 4.2 6.2a2.4 2.4 0 0 1 2.4-2.6z"/>
+  </symbol>
+  <symbol id="i-hangup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.6 13.2c5.6-4 13.2-4 18.8 0l-2.3 3.1-3.3-1.5v-2.2a14 14 0 0 0-7.6 0v2.2l-3.3 1.5z"/>
+  </symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2.6" width="6" height="11.4" rx="3"/>
+    <path d="M5.2 11.6a6.8 6.8 0 0 0 10.6 5.7M18.8 11.6a6.8 6.8 0 0 1-.6 2.8"/>
+    <path d="M12 18.4V21M3.4 3.4l17.2 17.2"/>
+  </symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2.6" width="6" height="11.4" rx="3"/>
+    <path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0"/>
+    <path d="M12 18.4V21"/>
+  </symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <rect x="6.5" y="6.5" width="11" height="11" rx="2.6"/>
+  </symbol>
 </svg>
 
 <div class="app">
@@ -113,6 +140,10 @@
       <h1 id="viewTitle">军师对谈</h1>
       <div class="hint" id="viewHint">把当时的情况说清楚，我给你能直接发出去的话</div>
       <div class="top-right">
+        <button class="vox-switch" id="voxSwitch" title="把回答念出来">
+          <svg><use href="#i-voice-off"/></svg>
+          <span>朗读</span>
+        </button>
         <div class="g-switch" id="gSwitch">
           <button data-gender="m" class="active">男生</button>
           <button data-gender="f">女生</button>
@@ -212,6 +243,9 @@
           <span id="botModeText">本地模式</span>
         </div>
         <div class="bot-actions">
+          <button class="mini-btn call-btn" id="botCallBtn">
+            <svg><use href="#i-phone"/></svg><span>语音通话</span>
+          </button>
           <button class="mini-btn" id="botCfgBtn">连接模型</button>
           <button class="mini-btn" id="botClearBtn">清空对话</button>
         </div>
@@ -502,6 +536,55 @@
     </div>
   </div>
 </div>
+
+<!-- 语音通话 -->
+<div class="call" id="call">
+  <div class="call-glow g1"></div>
+  <div class="call-glow g2"></div>
+  <div class="call-glow g3"></div>
+
+  <div class="call-top">
+    <div class="call-tag"><i class="ct-dot"></i>语音通话<b id="callTimer">00:00</b></div>
+    <button class="call-top-btn" id="callMiniBtn">收起</button>
+  </div>
+
+  <div class="call-stage">
+    <div class="call-orb" id="callOrb">
+      <span class="orb-ring r1"></span>
+      <span class="orb-ring r2"></span>
+      <span class="orb-ring r3"></span>
+      <span class="orb-core"><svg><use href="#i-heart"/></svg></span>
+      <span class="orb-bars"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="call-who" id="callWho">心动参谋</div>
+    <div class="call-state" id="callState">正在接通…</div>
+
+    <div class="call-cap">
+      <div class="cc-me" id="callMe">直接说就行，我在听</div>
+      <div class="cc-ai" id="callAI"></div>
+    </div>
+  </div>
+
+  <div class="call-foot">
+    <button class="call-round" id="callMuteBtn">
+      <i class="cr-ic"><svg><use href="#i-mic-off"/></svg></i>
+      <span>静音</span>
+    </button>
+    <button class="call-round prime" id="callBreakBtn">
+      <i class="cr-ic"><svg><use href="#i-check"/></svg></i>
+      <span>说完了</span>
+    </button>
+    <button class="call-round hang" id="callHangBtn">
+      <i class="cr-ic"><svg><use href="#i-hangup"/></svg></i>
+      <span>挂断</span>
+    </button>
+  </div>
+</div>
+
+<button class="call-pill" id="callPill">
+  <span class="cp-wave"><i></i><i></i><i></i></span>
+  <span id="callPillTxt">通话中</span>
+</button>
 
 <div class="toast" id="toast"></div>
 
