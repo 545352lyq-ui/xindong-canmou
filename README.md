@@ -2,7 +2,7 @@
 
 **一个不教你套路的恋爱参谋。** 把聊天记录整段贴进去，它会逐句还原对方当时在想什么、你那一句会被怎么理解，以及下一次该怎么说。
 
-纯前端、零依赖、不用注册，一个 HTML 文件跑完全部功能。
+纯前端、零依赖、不用注册，一个 HTML 文件跑完全部功能。**回答能念给你听，也能像打电话一样聊。**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-rose)](./LICENSE)
 [![Single File](https://img.shields.io/badge/build-single%20file-260KB-8a6a5f)](#快速开始)
@@ -58,6 +58,10 @@
 语音输入：说话直接成文，说完自动收尾
 
 ![语音输入](./assets/voice.jpg)
+
+语音通话：不用看屏幕，说完它自己接话，回答直接念出来
+
+![语音通话](./assets/call.jpg)
 
 ## 快速开始
 

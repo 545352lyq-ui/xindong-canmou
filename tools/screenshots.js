@@ -12,6 +12,8 @@ const EDGE = process.env.EDGE || [
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'
 ].find(p => fs.existsSync(p)) || 'msedge';
 
+const FFMPEG = process.env.FFMPEG || 'C:/Program Files/EVCapture/ffmpeg.exe';
+
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'assets');
 if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
@@ -20,7 +22,8 @@ const SIZE = '1440,900';
 
 const base = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
   .replace('</head>',
-    '<style>*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}</style></head>');
+    '<style>*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}' +
+    '.orb-ring{opacity:.5!important}</style></head>');
 
 const seed = `
 try {
@@ -64,7 +67,18 @@ const shots = [
       document.getElementById('botInput').value='她那句「随便你吧」，我其实没懂';
       var tip=document.querySelector('#view-bot .composer-tip');
       if(tip) tip.textContent='正在听你说…说完再点一下麦克风结束';
-    },200);`, 600]
+    },200);`, 600],
+  ['call', `${goto('bot')}
+    var c=document.getElementById('call');
+    c.classList.add('on'); c.dataset.phase='speaking';
+    document.body.classList.add('call-mode');
+    document.getElementById('callTimer').textContent='02:47';
+    document.getElementById('callState').textContent='正在说';
+    document.getElementById('callMe').textContent='她说「随便你吧」，我到底该不该再约一次？';
+    document.getElementById('callAI').innerHTML=
+      '<div class="cc-s past">先别急着再约。</div>'+
+      '<div class="cc-s past">这句「随便你吧」不是拒绝，是她在等你拿主意。</div>'+
+      '<div class="cc-s">你就回：那我来定，周六两点，看完展去喝那家手冲。</div>';`, 500]
 ];
 
 for (const [name, script, wait] of shots) {
@@ -79,5 +93,9 @@ for (const [name, script, wait] of shots) {
     '--window-size=' + SIZE, '--screenshot=' + png.replace(/\\/g, '/'),
     '--virtual-time-budget=3000', url], { stdio: 'ignore' });
   fs.unlinkSync(tmp);
+  if (fs.existsSync(FFMPEG)) {
+    execFileSync(FFMPEG, ['-y', '-i', png, '-vf', 'scale=1280:-1', '-q:v', '2',
+      path.join(OUT, name + '.jpg')], { stdio: 'ignore' });
+  }
   console.log(name, (fs.statSync(png).size / 1024).toFixed(0) + 'KB');
 }
