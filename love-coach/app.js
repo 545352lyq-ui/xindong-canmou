@@ -1420,6 +1420,77 @@
 
   const DEFAULTS = { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', key: '' };
   let llmCfg = Object.assign({}, DEFAULTS, readJSON(KEY_LLM, {}));
+
+  /* 常见模型预设：地址和型号都替用户填好，用户只需要拿 Key。
+     site 是给用户看的域名，get 是真正跳转的拿 Key 页面。 */
+  const LLM_PROVIDERS = [
+    {
+      id: 'deepseek', name: 'DeepSeek', letter: 'DS', c1: '#4D6BFE', c2: '#93A6FF',
+      tag: '便宜 · 最多人选',
+      base: 'https://api.deepseek.com/v1', model: 'deepseek-chat',
+      site: 'platform.deepseek.com', get: 'https://platform.deepseek.com/api_keys',
+      hint: '登录后点左边「API keys」→ 创建 → 复制那串 sk- 开头的。账户要先充 10 元才能调用。'
+    },
+    {
+      id: 'moonshot', name: 'Kimi', letter: 'KM', c1: '#1F2329', c2: '#5A616B',
+      tag: '中文长文强',
+      base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k',
+      site: 'platform.moonshot.cn', get: 'https://platform.moonshot.cn/console/api-keys',
+      hint: '注册会送一点体验额度 → 打开「API Key 管理」→ 新建 → 复制。'
+    },
+    {
+      id: 'qwen', name: '通义千问', letter: 'QW', c1: '#615CED', c2: '#A08CFF',
+      tag: '阿里 · 有免费额度',
+      base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus',
+      site: 'bailian.console.aliyun.com', get: 'https://bailian.console.aliyun.com/',
+      hint: '用阿里云账号登录 → 右上角「API-KEY」→ 创建 → 复制。新用户每个模型有免费额度。'
+    },
+    {
+      id: 'zhipu', name: '智谱 GLM', letter: 'GLM', c1: '#2F6BFF', c2: '#7FA6FF',
+      tag: 'flash 型号免费',
+      base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash',
+      site: 'open.bigmodel.cn', get: 'https://open.bigmodel.cn/usercenter/apikeys',
+      hint: '注册 → 右上角头像 →「API Keys」→ 复制。glm-4-flash 这个型号目前免费，拿它试最省。'
+    },
+    {
+      id: 'silicon', name: '硅基流动', letter: 'SF', c1: '#12A594', c2: '#63D6C1',
+      tag: '一个 Key 通多家',
+      base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct',
+      site: 'cloud.siliconflow.cn', get: 'https://cloud.siliconflow.cn/account/ak',
+      hint: '注册送额度 →「API 密钥」→ 新建 → 复制。它有免费型号，浏览器直连也最稳。'
+    },
+    {
+      id: 'custom', name: '其它 / 中转站', letter: '＋', c1: '#A0918A', c2: '#D3C4BD',
+      tag: '自己有地址就选这个',
+      base: '', model: '',
+      site: '', get: '',
+      hint: '把中转站或自建服务给的「接口地址」「模型名」填到下面「高级」里。地址通常要以 /v1 结尾。'
+    }
+  ];
+
+  const providerOf = id => LLM_PROVIDERS.find(p => p.id === id) || null;
+
+  /* 先把当前配置映射到某一张卡片上：认 provider，认地址，都不认就是老配置的自建地址 */
+  let llmPick = (() => {
+    if (llmCfg.provider && providerOf(llmCfg.provider)) return llmCfg.provider;
+    const hit = LLM_PROVIDERS.find(p => p.base && p.base === llmCfg.base);
+    if (hit) return hit.id;
+    return llmCfg.key ? 'custom' : 'deepseek';
+  })();
+
+  let llmCustom = {
+    base: llmPick === 'custom' ? (llmCfg.base || '') : '',
+    model: llmPick === 'custom' ? (llmCfg.model || '') : ''
+  };
+
+  function llmLabel() {
+    const p = providerOf(llmCfg.provider);
+    if (p && p.id !== 'custom') return p.name;
+    if (p) return '自定义';
+    const hit = LLM_PROVIDERS.find(x => x.base && x.base === llmCfg.base);
+    return hit ? hit.name : (llmCfg.key ? '自定义' : llmCfg.model);
+  }
+
   let botHistory = [];
   let botBusy = false;
   let botStage = '';
@@ -1430,7 +1501,7 @@
     const on = hasLLM();
     $('#botDot').className = 'live-dot' + (on ? ' on' : '') + (botBusy ? ' busy' : '');
     $('#botModeText').textContent = on
-      ? (botBusy ? '正在组织语言…' : '已连接 · ' + llmCfg.model)
+      ? (botBusy ? '正在组织语言…' : '已连接 · ' + llmLabel())
       : (botBusy ? '本地思考中…' : '本地模式');
     $('#botCfgBtn').textContent = on ? '模型设置' : '连接模型';
   }
@@ -1832,27 +1903,109 @@
   /* ---------- 配置弹窗 ---------- */
   const modal = $('#llmModal');
 
-  function openModal() {
-    $('#llmBase').value = llmCfg.base || DEFAULTS.base;
-    $('#llmModel').value = llmCfg.model || DEFAULTS.model;
-    $('#llmKey').value = llmCfg.key || '';
-    setTip('支持 DeepSeek、Moonshot、通义、智谱，以及各类 OpenAI 中转。如果提示跨域失败，说明该地址不允许浏览器直连，换一个支持 CORS 的中转地址即可。', '');
-    modal.classList.add('show');
-  }
-
   function setTip(text, kind) {
     const t = $('#llmTip');
     t.textContent = text;
     t.className = 'modal-tip' + (kind ? ' ' + kind : '');
   }
 
+  function setAdv(open) {
+    $('#llmAdvBody').hidden = !open;
+    $('#llmAdv').classList.toggle('open', open);
+    $('#llmAdv').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function renderProviders() {
+    $('#llmGrid').innerHTML = LLM_PROVIDERS.map(p =>
+      '<button type="button" class="llm-opt' + (p.id === llmPick ? ' on' : '') + '" data-p="' + p.id + '">' +
+        '<span class="llm-logo" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' + esc(p.letter) + '</span>' +
+        '<span class="llm-opt-main"><b>' + esc(p.name) + '</b><em>' + esc(p.tag) + '</em></span>' +
+        '<span class="llm-check" aria-hidden="true">✓</span>' +
+      '</button>'
+    ).join('');
+  }
+
+  /* 选中某一家：把地址、型号自动填进去，只留 Key 给用户填 */
+  function selectProvider(id, focus) {
+    const prev = llmPick;
+    const p = providerOf(id) || LLM_PROVIDERS[0];
+
+    // 离开「中转站」时，先把它手填的地址型号存成草稿，回来还能接着用
+    if (prev === 'custom' && p.id !== 'custom') {
+      llmCustom.base = $('#llmBase').value.trim();
+      llmCustom.model = $('#llmModel').value.trim();
+    }
+
+    llmPick = p.id;
+    $$('#llmGrid .llm-opt').forEach(b => b.classList.toggle('on', b.dataset.p === p.id));
+
+    if (p.base) {
+      $('#llmBase').value = p.base;
+      $('#llmModel').value = p.model;
+    } else {
+      $('#llmBase').value = llmCustom.base || '';
+      $('#llmModel').value = llmCustom.model || '';
+    }
+
+    const stepGet = $('#llmStepGet');
+    const link = $('#llmGet');
+    const isCustom = p.id === 'custom';
+
+    if (p.get) {
+      stepGet.hidden = false;
+      link.href = p.get;
+      link.innerHTML = '去 ' + esc(p.site) + ' 拿 Key<span class="llm-go">↗</span>';
+    } else {
+      stepGet.hidden = true;
+    }
+
+    $('#llmNumKey').textContent = p.get ? '3' : '2';
+    $('#llmHint').textContent = p.hint || '';
+
+    $('#llmAdvLabel').textContent = isCustom ? '必填：接口地址和模型名' : '高级：接口地址和模型名';
+    $('#llmAdvNote').textContent = isCustom ? '中转站给你的那两项' : '已自动填好，一般不用改';
+
+    setAdv(isCustom);
+
+    if (focus) {
+      const t = isCustom ? $('#llmBase') : $('#llmKey');
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function openModal() {
+    renderProviders();
+    const p = providerOf(llmPick) || LLM_PROVIDERS[0];
+    if (p.base) { $('#llmBase').value = p.base; $('#llmModel').value = p.model; }
+    else {
+      $('#llmBase').value = llmCfg.base || '';
+      $('#llmModel').value = llmCfg.model || '';
+    }
+    $('#llmKey').value = llmCfg.key || '';
+    setTip('不填也能用——「本地模式」不需要 Key、不联网，只是回答没那么灵活。', '');
+    modal.classList.add('show');
+    selectProvider(llmPick);
+  }
+
   function readForm() {
     return {
+      provider: llmPick,
       base: $('#llmBase').value.trim(),
       model: $('#llmModel').value.trim(),
       key: $('#llmKey').value.trim()
     };
   }
+
+  $('#llmGrid').addEventListener('click', e => {
+    const b = e.target.closest('.llm-opt');
+    if (!b) return;
+    selectProvider(b.dataset.p, true);
+    setTip(b.dataset.p === 'custom'
+      ? '把中转站给你的接口地址、模型名填好，再把 Key 粘进来。'
+      : '选好了就按上面第 2 步去官网拿 Key，拿到粘到第 3 步。', '');
+  });
+
+  $('#llmAdv').addEventListener('click', () => setAdv($('#llmAdvBody').hidden));
 
   $('#botCfgBtn').addEventListener('click', openModal);
   $('#llmClose').addEventListener('click', () => modal.classList.remove('show'));
@@ -1866,6 +2019,7 @@
   $('#llmReset').addEventListener('click', () => {
     llmCfg = Object.assign({}, DEFAULTS, { key: '' });
     writeJSON(KEY_LLM, llmCfg);
+    $('#llmKey').value = '';
     setTip('已切回本地模式。不需要联网，也能正常用。', 'ok');
     syncBotMode();
     toast('已回到本地模式');
@@ -1873,8 +2027,14 @@
 
   $('#llmSave').addEventListener('click', () => {
     const f = readForm();
-    if (!f.base || !f.model || !f.key) {
-      setTip('三项都要填：接口地址、模型名、API Key。', 'err');
+    if (!f.key) {
+      setTip('还差 API Key。按第 2 步去官网创建一串，复制过来粘在框里。', 'err');
+      try { $('#llmKey').focus(); } catch (e) {}
+      return;
+    }
+    if (!f.base || !f.model) {
+      setAdv(true);
+      setTip('接口地址和模型名也要填。选了「其它 / 中转站」就得自己填这两项。', 'err');
       return;
     }
     llmCfg = f;
@@ -1882,16 +2042,21 @@
     syncBotMode();
     setTip('已保存。回到对话里发一句话试试。', 'ok');
     setTimeout(() => modal.classList.remove('show'), 600);
-    toast('已切换到 ' + f.model);
+    toast('已切换到 ' + (providerOf(f.provider) || {}).name);
   });
 
-  $('#llmTest').addEventListener('click', async () => {
+  async function testConn() {
     const f = readForm();
-    if (!f.base || !f.model || !f.key) {
-      setTip('先把三项填完再测。', 'err');
-      return;
+    if (!f.key) {
+      setTip('先粘上 API Key 再测。', 'err');
+      return false;
     }
-    setTip('正在连接…', '');
+    if (!f.base || !f.model) {
+      setAdv(true);
+      setTip('接口地址和模型名还是空的，填完再测。', 'err');
+      return false;
+    }
+    setTip('正在连…大概几秒。', '');
     const backup = llmCfg;
     llmCfg = f;
     try {
@@ -1900,20 +2065,41 @@
         { role: 'system', content: '你是一个测试助手。' },
         { role: 'user', content: '只回复两个字：可以' }
       ], c => { got += c; });
-      setTip(got ? '连接成功，模型回了：「' + got.trim().slice(0, 20) + '」。点「保存并启用」就能用了。' : '连上了，但模型没返回内容，检查一下模型名。', got ? 'ok' : 'err');
+      if (!got) {
+        setTip('连上了，但模型没返回内容。多半是模型名写错了，点开「高级」检查一下。', 'err');
+        llmCfg = backup;
+        return false;
+      }
+      setTip('通了，模型回了：「' + got.trim().slice(0, 20) + '」。点「保存并启用」就能用了。', 'ok');
+      return true;
     } catch (err) {
       const m = String(err.message || err);
       if (m === 'CORS_OR_NET') {
-        setTip('连不上。这个地址很可能不允许浏览器直接访问（跨域被拦）。换一个支持 CORS 的中转地址，或者告诉我，我帮你做成带后端的版本。', 'err');
+        setTip('这个地址不让网页直接访问（跨域被拦）。换成「硅基流动」这种允许浏览器直连的，或者用你自己的中转站。', 'err');
       } else if (m.indexOf('HTTP 401') === 0) {
-        setTip('Key 无效（401）。复制的时候注意别少了字符。', 'err');
+        setTip('Key 不对（401）。可能复制时少了字符，或者刚创建还没生效，回官网重新复制一次。', 'err');
       } else if (m.indexOf('HTTP 404') === 0) {
-        setTip('地址或模型名不对（404）。地址通常要以 /v1 结尾。', 'err');
+        setTip('地址或模型名对不上（404）。点开「高级」，地址一般要以 /v1 结尾。', 'err');
+      } else if (m.indexOf('HTTP 402') === 0) {
+        setTip('账户没钱了（402）。先去官网充一点，多数平台 10 元起。', 'err');
+      } else if (m.indexOf('HTTP 429') === 0) {
+        setTip('调用太频繁或者额度用完了（429）。等一会儿再试。', 'err');
       } else {
-        setTip('失败：' + m, 'err');
+        setTip('没连上：' + m, 'err');
       }
       llmCfg = backup;
+      return false;
     }
+  }
+
+  $('#llmTest').addEventListener('click', () => { testConn(); });
+
+  // 粘上 Key 就自动测一次，通了直接启用——不让用户多点一次
+  $('#llmKey').addEventListener('paste', () => {
+    setTimeout(() => {
+      if (!$('#llmKey').value.trim()) return;
+      testConn().then(ok => { if (ok) $('#llmSave').click(); });
+    }, 80);
   });
 
   /* ---------- 对练室 ---------- */

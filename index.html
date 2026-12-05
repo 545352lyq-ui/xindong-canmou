@@ -1416,7 +1416,7 @@ button { cursor: pointer; border: none; background: none; }
   .bot-bar { padding: 8px 14px; }
   .mini-btn { font-size: 11px; padding: 4px 9px; }
   .modal-card { padding: 18px 18px 16px; }
-  .modal-foot .btn-ghost#llmReset { display: none; }
+  .modal-foot .btn-ghost { font-size: 12px; padding: 8px 12px; }
 }
 
 /* ---------- 对练室 ---------- */
@@ -2735,6 +2735,217 @@ body.is-home .today-card.done .tc-done {
   .mi-wave i, .mic-btn.listening::after { animation: none; }
 }
 
+/* ---------- 模型选择弹窗 ---------- */
+.llm-card { max-width: 520px; }
+
+.llm-pick-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.2px;
+  color: var(--ink-2);
+  margin: 0 0 9px;
+}
+
+.llm-pick-label > span {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--rose-l);
+  color: var(--rose-d);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.llm-pick-label em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10.8px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.llm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.llm-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: #FFFDFC;
+  text-align: left;
+  min-width: 0;
+  transition: border-color .16s, background .16s, box-shadow .16s, transform .14s;
+}
+
+.llm-opt:hover { border-color: #EFC0C8; background: #FFF9F7; }
+.llm-opt:active { transform: scale(.985); }
+
+.llm-opt.on {
+  border-color: #E8A6B2;
+  background: #FFF6F4;
+  box-shadow: 0 0 0 3px rgba(224, 86, 111, .07);
+}
+
+.llm-logo {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  background: linear-gradient(140deg, var(--c1), var(--c2));
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,.12);
+}
+
+.llm-opt.on .llm-logo { box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); }
+
+.llm-opt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.llm-opt-main b {
+  font-size: 12.6px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.llm-opt-main em {
+  font-style: normal;
+  font-size: 10.6px;
+  color: var(--ink-3);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.llm-check {
+  margin-left: auto;
+  flex: none;
+  width: 15px;
+  color: var(--rose);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity .14s;
+}
+
+.llm-opt.on .llm-check { opacity: 1; }
+
+.llm-flow { display: flex; flex-direction: column; gap: 12px; }
+
+.llm-step { display: flex; gap: 9px; }
+.llm-step[hidden] { display: none; }
+
+.llm-num {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.llm-step-main { flex: 1; min-width: 0; }
+
+.llm-step-t {
+  font-size: 12.3px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.llm-get {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--rose-l);
+  border: 1px solid #F8D9DE;
+  color: var(--rose-d);
+  font-size: 11.8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+
+.llm-get:hover { background: #FCE2E7; border-color: #F1C0C9; }
+
+.llm-go { margin-left: 3px; font-size: 12px; opacity: .6; }
+
+.llm-hint {
+  margin: 6px 0 0;
+  font-size: 11.4px;
+  color: #8B7871;
+  line-height: 1.7;
+}
+
+.llm-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .5px;
+  font-size: 12.8px;
+}
+
+.llm-adv {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 2px 3px;
+  border-top: 1px dashed var(--line-2);
+  text-align: left;
+  font-size: 11.4px;
+  color: var(--ink-3);
+}
+
+.llm-adv span { font-weight: 600; color: var(--ink-2); }
+.llm-adv i { font-style: normal; font-size: 10.6px; }
+.llm-adv b { margin-left: auto; font-weight: 400; transition: transform .18s; }
+.llm-adv.open b { transform: rotate(180deg); }
+.llm-adv:hover span { color: var(--rose-d); }
+
+.llm-adv-body { padding-top: 10px; }
+.llm-adv-body .field { margin-bottom: 10px; }
+.llm-adv-body .field:last-child { margin-bottom: 2px; }
+
+@media (max-width: 560px) {
+  .llm-card { padding: 18px 16px 16px; }
+  .llm-grid { gap: 7px; }
+  .llm-opt { padding: 8px; gap: 7px; border-radius: 11px; }
+  .llm-logo { width: 26px; height: 26px; border-radius: 8px; font-size: 9px; }
+  .llm-opt-main b { font-size: 11.8px; }
+  .llm-opt-main em { font-size: 10px; }
+  .llm-pick-label em { display: none; }
+  .llm-step-t { font-size: 11.8px; }
+  .llm-hint { font-size: 10.9px; }
+}
+
 </style>
 </head>
 <body class="is-home">
@@ -3169,32 +3380,60 @@ body.is-home .today-card.done .tc-done {
 </div>
 
 <div class="modal" id="llmModal">
-  <div class="modal-card">
+  <div class="modal-card llm-card">
     <div class="modal-head">
       <h3>连接你的模型</h3>
       <button class="modal-x" id="llmClose" aria-label="关闭">×</button>
     </div>
     <p class="modal-desc">
-      填一个<strong>兼容 OpenAI 协议</strong>的接口，AI 军师就会从「本地模式」切换到「真模型」。
-      配置只存在你这台电脑的浏览器里，不会发到任何别处。
+      选一个你手上有的模型就行。<strong>接口地址和模型名已经帮你填好</strong>，你只需要去官网拿一串 Key 粘进来。
+      Key 只存在你本机浏览器里，关掉页面也在，不会上传到任何地方。
     </p>
 
-    <div class="field">
-      <label>接口地址</label>
-      <input class="input-line" id="llmBase" placeholder="https://api.deepseek.com/v1">
+    <div class="llm-pick-label">
+      <span>1</span> 你用的是哪一家？
+      <em>不知道选哪个就选 DeepSeek，最省事</em>
     </div>
-    <div class="field">
-      <label>模型名</label>
-      <input class="input-line" id="llmModel" placeholder="deepseek-chat">
-    </div>
-    <div class="field">
-      <label>API Key</label>
-      <input class="input-line" id="llmKey" type="password" placeholder="sk-...">
+    <div class="llm-grid" id="llmGrid"></div>
+
+    <div class="llm-flow" id="llmFlow">
+      <div class="llm-step" id="llmStepGet">
+        <span class="llm-num">2</span>
+        <div class="llm-step-main">
+          <div class="llm-step-t">去官网拿 API Key</div>
+          <a class="llm-get" id="llmGet" target="_blank" rel="noopener noreferrer"></a>
+          <p class="llm-hint" id="llmHint"></p>
+        </div>
+      </div>
+
+      <div class="llm-step">
+        <span class="llm-num" id="llmNumKey">3</span>
+        <div class="llm-step-main">
+          <div class="llm-step-t">把那串 Key 粘到这里</div>
+          <input class="input-line llm-key" id="llmKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+          <p class="llm-hint" id="llmKeyHint">粘好以后点下面「测试连接」，通过了再保存。</p>
+        </div>
+      </div>
+
+      <button class="llm-adv" id="llmAdv" type="button" aria-expanded="false">
+        <span id="llmAdvLabel">高级：接口地址和模型名</span>
+        <i id="llmAdvNote">已自动填好，一般不用改</i>
+        <b>▾</b>
+      </button>
+      <div class="llm-adv-body" id="llmAdvBody" hidden>
+        <div class="field">
+          <label>接口地址</label>
+          <input class="input-line" id="llmBase" placeholder="https://…/v1" spellcheck="false">
+        </div>
+        <div class="field">
+          <label>模型名</label>
+          <input class="input-line" id="llmModel" placeholder="模型名，例如 gpt-4o-mini" spellcheck="false">
+        </div>
+      </div>
     </div>
 
     <div class="modal-tip" id="llmTip">
-      支持 DeepSeek、Moonshot、通义、智谱，以及各类 OpenAI 中转。
-      如果提示跨域失败，说明该地址不允许浏览器直连，换一个支持 CORS 的中转地址即可。
+      不填也能用——「本地模式」不需要 Key、不联网，只是回答没那么灵活。
     </div>
 
     <div class="modal-foot">
@@ -6003,6 +6242,77 @@ const THREAD_SAMPLES_F = [
 
   const DEFAULTS = { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', key: '' };
   let llmCfg = Object.assign({}, DEFAULTS, readJSON(KEY_LLM, {}));
+
+  /* 常见模型预设：地址和型号都替用户填好，用户只需要拿 Key。
+     site 是给用户看的域名，get 是真正跳转的拿 Key 页面。 */
+  const LLM_PROVIDERS = [
+    {
+      id: 'deepseek', name: 'DeepSeek', letter: 'DS', c1: '#4D6BFE', c2: '#93A6FF',
+      tag: '便宜 · 最多人选',
+      base: 'https://api.deepseek.com/v1', model: 'deepseek-chat',
+      site: 'platform.deepseek.com', get: 'https://platform.deepseek.com/api_keys',
+      hint: '登录后点左边「API keys」→ 创建 → 复制那串 sk- 开头的。账户要先充 10 元才能调用。'
+    },
+    {
+      id: 'moonshot', name: 'Kimi', letter: 'KM', c1: '#1F2329', c2: '#5A616B',
+      tag: '中文长文强',
+      base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k',
+      site: 'platform.moonshot.cn', get: 'https://platform.moonshot.cn/console/api-keys',
+      hint: '注册会送一点体验额度 → 打开「API Key 管理」→ 新建 → 复制。'
+    },
+    {
+      id: 'qwen', name: '通义千问', letter: 'QW', c1: '#615CED', c2: '#A08CFF',
+      tag: '阿里 · 有免费额度',
+      base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus',
+      site: 'bailian.console.aliyun.com', get: 'https://bailian.console.aliyun.com/',
+      hint: '用阿里云账号登录 → 右上角「API-KEY」→ 创建 → 复制。新用户每个模型有免费额度。'
+    },
+    {
+      id: 'zhipu', name: '智谱 GLM', letter: 'GLM', c1: '#2F6BFF', c2: '#7FA6FF',
+      tag: 'flash 型号免费',
+      base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash',
+      site: 'open.bigmodel.cn', get: 'https://open.bigmodel.cn/usercenter/apikeys',
+      hint: '注册 → 右上角头像 →「API Keys」→ 复制。glm-4-flash 这个型号目前免费，拿它试最省。'
+    },
+    {
+      id: 'silicon', name: '硅基流动', letter: 'SF', c1: '#12A594', c2: '#63D6C1',
+      tag: '一个 Key 通多家',
+      base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct',
+      site: 'cloud.siliconflow.cn', get: 'https://cloud.siliconflow.cn/account/ak',
+      hint: '注册送额度 →「API 密钥」→ 新建 → 复制。它有免费型号，浏览器直连也最稳。'
+    },
+    {
+      id: 'custom', name: '其它 / 中转站', letter: '＋', c1: '#A0918A', c2: '#D3C4BD',
+      tag: '自己有地址就选这个',
+      base: '', model: '',
+      site: '', get: '',
+      hint: '把中转站或自建服务给的「接口地址」「模型名」填到下面「高级」里。地址通常要以 /v1 结尾。'
+    }
+  ];
+
+  const providerOf = id => LLM_PROVIDERS.find(p => p.id === id) || null;
+
+  /* 先把当前配置映射到某一张卡片上：认 provider，认地址，都不认就是老配置的自建地址 */
+  let llmPick = (() => {
+    if (llmCfg.provider && providerOf(llmCfg.provider)) return llmCfg.provider;
+    const hit = LLM_PROVIDERS.find(p => p.base && p.base === llmCfg.base);
+    if (hit) return hit.id;
+    return llmCfg.key ? 'custom' : 'deepseek';
+  })();
+
+  let llmCustom = {
+    base: llmPick === 'custom' ? (llmCfg.base || '') : '',
+    model: llmPick === 'custom' ? (llmCfg.model || '') : ''
+  };
+
+  function llmLabel() {
+    const p = providerOf(llmCfg.provider);
+    if (p && p.id !== 'custom') return p.name;
+    if (p) return '自定义';
+    const hit = LLM_PROVIDERS.find(x => x.base && x.base === llmCfg.base);
+    return hit ? hit.name : (llmCfg.key ? '自定义' : llmCfg.model);
+  }
+
   let botHistory = [];
   let botBusy = false;
   let botStage = '';
@@ -6013,7 +6323,7 @@ const THREAD_SAMPLES_F = [
     const on = hasLLM();
     $('#botDot').className = 'live-dot' + (on ? ' on' : '') + (botBusy ? ' busy' : '');
     $('#botModeText').textContent = on
-      ? (botBusy ? '正在组织语言…' : '已连接 · ' + llmCfg.model)
+      ? (botBusy ? '正在组织语言…' : '已连接 · ' + llmLabel())
       : (botBusy ? '本地思考中…' : '本地模式');
     $('#botCfgBtn').textContent = on ? '模型设置' : '连接模型';
   }
@@ -6415,27 +6725,109 @@ const THREAD_SAMPLES_F = [
   /* ---------- 配置弹窗 ---------- */
   const modal = $('#llmModal');
 
-  function openModal() {
-    $('#llmBase').value = llmCfg.base || DEFAULTS.base;
-    $('#llmModel').value = llmCfg.model || DEFAULTS.model;
-    $('#llmKey').value = llmCfg.key || '';
-    setTip('支持 DeepSeek、Moonshot、通义、智谱，以及各类 OpenAI 中转。如果提示跨域失败，说明该地址不允许浏览器直连，换一个支持 CORS 的中转地址即可。', '');
-    modal.classList.add('show');
-  }
-
   function setTip(text, kind) {
     const t = $('#llmTip');
     t.textContent = text;
     t.className = 'modal-tip' + (kind ? ' ' + kind : '');
   }
 
+  function setAdv(open) {
+    $('#llmAdvBody').hidden = !open;
+    $('#llmAdv').classList.toggle('open', open);
+    $('#llmAdv').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function renderProviders() {
+    $('#llmGrid').innerHTML = LLM_PROVIDERS.map(p =>
+      '<button type="button" class="llm-opt' + (p.id === llmPick ? ' on' : '') + '" data-p="' + p.id + '">' +
+        '<span class="llm-logo" style="--c1:' + p.c1 + ';--c2:' + p.c2 + '">' + esc(p.letter) + '</span>' +
+        '<span class="llm-opt-main"><b>' + esc(p.name) + '</b><em>' + esc(p.tag) + '</em></span>' +
+        '<span class="llm-check" aria-hidden="true">✓</span>' +
+      '</button>'
+    ).join('');
+  }
+
+  /* 选中某一家：把地址、型号自动填进去，只留 Key 给用户填 */
+  function selectProvider(id, focus) {
+    const prev = llmPick;
+    const p = providerOf(id) || LLM_PROVIDERS[0];
+
+    // 离开「中转站」时，先把它手填的地址型号存成草稿，回来还能接着用
+    if (prev === 'custom' && p.id !== 'custom') {
+      llmCustom.base = $('#llmBase').value.trim();
+      llmCustom.model = $('#llmModel').value.trim();
+    }
+
+    llmPick = p.id;
+    $$('#llmGrid .llm-opt').forEach(b => b.classList.toggle('on', b.dataset.p === p.id));
+
+    if (p.base) {
+      $('#llmBase').value = p.base;
+      $('#llmModel').value = p.model;
+    } else {
+      $('#llmBase').value = llmCustom.base || '';
+      $('#llmModel').value = llmCustom.model || '';
+    }
+
+    const stepGet = $('#llmStepGet');
+    const link = $('#llmGet');
+    const isCustom = p.id === 'custom';
+
+    if (p.get) {
+      stepGet.hidden = false;
+      link.href = p.get;
+      link.innerHTML = '去 ' + esc(p.site) + ' 拿 Key<span class="llm-go">↗</span>';
+    } else {
+      stepGet.hidden = true;
+    }
+
+    $('#llmNumKey').textContent = p.get ? '3' : '2';
+    $('#llmHint').textContent = p.hint || '';
+
+    $('#llmAdvLabel').textContent = isCustom ? '必填：接口地址和模型名' : '高级：接口地址和模型名';
+    $('#llmAdvNote').textContent = isCustom ? '中转站给你的那两项' : '已自动填好，一般不用改';
+
+    setAdv(isCustom);
+
+    if (focus) {
+      const t = isCustom ? $('#llmBase') : $('#llmKey');
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function openModal() {
+    renderProviders();
+    const p = providerOf(llmPick) || LLM_PROVIDERS[0];
+    if (p.base) { $('#llmBase').value = p.base; $('#llmModel').value = p.model; }
+    else {
+      $('#llmBase').value = llmCfg.base || '';
+      $('#llmModel').value = llmCfg.model || '';
+    }
+    $('#llmKey').value = llmCfg.key || '';
+    setTip('不填也能用——「本地模式」不需要 Key、不联网，只是回答没那么灵活。', '');
+    modal.classList.add('show');
+    selectProvider(llmPick);
+  }
+
   function readForm() {
     return {
+      provider: llmPick,
       base: $('#llmBase').value.trim(),
       model: $('#llmModel').value.trim(),
       key: $('#llmKey').value.trim()
     };
   }
+
+  $('#llmGrid').addEventListener('click', e => {
+    const b = e.target.closest('.llm-opt');
+    if (!b) return;
+    selectProvider(b.dataset.p, true);
+    setTip(b.dataset.p === 'custom'
+      ? '把中转站给你的接口地址、模型名填好，再把 Key 粘进来。'
+      : '选好了就按上面第 2 步去官网拿 Key，拿到粘到第 3 步。', '');
+  });
+
+  $('#llmAdv').addEventListener('click', () => setAdv($('#llmAdvBody').hidden));
 
   $('#botCfgBtn').addEventListener('click', openModal);
   $('#llmClose').addEventListener('click', () => modal.classList.remove('show'));
@@ -6449,6 +6841,7 @@ const THREAD_SAMPLES_F = [
   $('#llmReset').addEventListener('click', () => {
     llmCfg = Object.assign({}, DEFAULTS, { key: '' });
     writeJSON(KEY_LLM, llmCfg);
+    $('#llmKey').value = '';
     setTip('已切回本地模式。不需要联网，也能正常用。', 'ok');
     syncBotMode();
     toast('已回到本地模式');
@@ -6456,8 +6849,14 @@ const THREAD_SAMPLES_F = [
 
   $('#llmSave').addEventListener('click', () => {
     const f = readForm();
-    if (!f.base || !f.model || !f.key) {
-      setTip('三项都要填：接口地址、模型名、API Key。', 'err');
+    if (!f.key) {
+      setTip('还差 API Key。按第 2 步去官网创建一串，复制过来粘在框里。', 'err');
+      try { $('#llmKey').focus(); } catch (e) {}
+      return;
+    }
+    if (!f.base || !f.model) {
+      setAdv(true);
+      setTip('接口地址和模型名也要填。选了「其它 / 中转站」就得自己填这两项。', 'err');
       return;
     }
     llmCfg = f;
@@ -6465,16 +6864,21 @@ const THREAD_SAMPLES_F = [
     syncBotMode();
     setTip('已保存。回到对话里发一句话试试。', 'ok');
     setTimeout(() => modal.classList.remove('show'), 600);
-    toast('已切换到 ' + f.model);
+    toast('已切换到 ' + (providerOf(f.provider) || {}).name);
   });
 
-  $('#llmTest').addEventListener('click', async () => {
+  async function testConn() {
     const f = readForm();
-    if (!f.base || !f.model || !f.key) {
-      setTip('先把三项填完再测。', 'err');
-      return;
+    if (!f.key) {
+      setTip('先粘上 API Key 再测。', 'err');
+      return false;
     }
-    setTip('正在连接…', '');
+    if (!f.base || !f.model) {
+      setAdv(true);
+      setTip('接口地址和模型名还是空的，填完再测。', 'err');
+      return false;
+    }
+    setTip('正在连…大概几秒。', '');
     const backup = llmCfg;
     llmCfg = f;
     try {
@@ -6483,20 +6887,41 @@ const THREAD_SAMPLES_F = [
         { role: 'system', content: '你是一个测试助手。' },
         { role: 'user', content: '只回复两个字：可以' }
       ], c => { got += c; });
-      setTip(got ? '连接成功，模型回了：「' + got.trim().slice(0, 20) + '」。点「保存并启用」就能用了。' : '连上了，但模型没返回内容，检查一下模型名。', got ? 'ok' : 'err');
+      if (!got) {
+        setTip('连上了，但模型没返回内容。多半是模型名写错了，点开「高级」检查一下。', 'err');
+        llmCfg = backup;
+        return false;
+      }
+      setTip('通了，模型回了：「' + got.trim().slice(0, 20) + '」。点「保存并启用」就能用了。', 'ok');
+      return true;
     } catch (err) {
       const m = String(err.message || err);
       if (m === 'CORS_OR_NET') {
-        setTip('连不上。这个地址很可能不允许浏览器直接访问（跨域被拦）。换一个支持 CORS 的中转地址，或者告诉我，我帮你做成带后端的版本。', 'err');
+        setTip('这个地址不让网页直接访问（跨域被拦）。换成「硅基流动」这种允许浏览器直连的，或者用你自己的中转站。', 'err');
       } else if (m.indexOf('HTTP 401') === 0) {
-        setTip('Key 无效（401）。复制的时候注意别少了字符。', 'err');
+        setTip('Key 不对（401）。可能复制时少了字符，或者刚创建还没生效，回官网重新复制一次。', 'err');
       } else if (m.indexOf('HTTP 404') === 0) {
-        setTip('地址或模型名不对（404）。地址通常要以 /v1 结尾。', 'err');
+        setTip('地址或模型名对不上（404）。点开「高级」，地址一般要以 /v1 结尾。', 'err');
+      } else if (m.indexOf('HTTP 402') === 0) {
+        setTip('账户没钱了（402）。先去官网充一点，多数平台 10 元起。', 'err');
+      } else if (m.indexOf('HTTP 429') === 0) {
+        setTip('调用太频繁或者额度用完了（429）。等一会儿再试。', 'err');
       } else {
-        setTip('失败：' + m, 'err');
+        setTip('没连上：' + m, 'err');
       }
       llmCfg = backup;
+      return false;
     }
+  }
+
+  $('#llmTest').addEventListener('click', () => { testConn(); });
+
+  // 粘上 Key 就自动测一次，通了直接启用——不让用户多点一次
+  $('#llmKey').addEventListener('paste', () => {
+    setTimeout(() => {
+      if (!$('#llmKey').value.trim()) return;
+      testConn().then(ok => { if (ok) $('#llmSave').click(); });
+    }, 80);
   });
 
   /* ---------- 对练室 ---------- */

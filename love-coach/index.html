@@ -438,32 +438,60 @@
 </div>
 
 <div class="modal" id="llmModal">
-  <div class="modal-card">
+  <div class="modal-card llm-card">
     <div class="modal-head">
       <h3>连接你的模型</h3>
       <button class="modal-x" id="llmClose" aria-label="关闭">×</button>
     </div>
     <p class="modal-desc">
-      填一个<strong>兼容 OpenAI 协议</strong>的接口，AI 军师就会从「本地模式」切换到「真模型」。
-      配置只存在你这台电脑的浏览器里，不会发到任何别处。
+      选一个你手上有的模型就行。<strong>接口地址和模型名已经帮你填好</strong>，你只需要去官网拿一串 Key 粘进来。
+      Key 只存在你本机浏览器里，关掉页面也在，不会上传到任何地方。
     </p>
 
-    <div class="field">
-      <label>接口地址</label>
-      <input class="input-line" id="llmBase" placeholder="https://api.deepseek.com/v1">
+    <div class="llm-pick-label">
+      <span>1</span> 你用的是哪一家？
+      <em>不知道选哪个就选 DeepSeek，最省事</em>
     </div>
-    <div class="field">
-      <label>模型名</label>
-      <input class="input-line" id="llmModel" placeholder="deepseek-chat">
-    </div>
-    <div class="field">
-      <label>API Key</label>
-      <input class="input-line" id="llmKey" type="password" placeholder="sk-...">
+    <div class="llm-grid" id="llmGrid"></div>
+
+    <div class="llm-flow" id="llmFlow">
+      <div class="llm-step" id="llmStepGet">
+        <span class="llm-num">2</span>
+        <div class="llm-step-main">
+          <div class="llm-step-t">去官网拿 API Key</div>
+          <a class="llm-get" id="llmGet" target="_blank" rel="noopener noreferrer"></a>
+          <p class="llm-hint" id="llmHint"></p>
+        </div>
+      </div>
+
+      <div class="llm-step">
+        <span class="llm-num" id="llmNumKey">3</span>
+        <div class="llm-step-main">
+          <div class="llm-step-t">把那串 Key 粘到这里</div>
+          <input class="input-line llm-key" id="llmKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+          <p class="llm-hint" id="llmKeyHint">粘好以后点下面「测试连接」，通过了再保存。</p>
+        </div>
+      </div>
+
+      <button class="llm-adv" id="llmAdv" type="button" aria-expanded="false">
+        <span id="llmAdvLabel">高级：接口地址和模型名</span>
+        <i id="llmAdvNote">已自动填好，一般不用改</i>
+        <b>▾</b>
+      </button>
+      <div class="llm-adv-body" id="llmAdvBody" hidden>
+        <div class="field">
+          <label>接口地址</label>
+          <input class="input-line" id="llmBase" placeholder="https://…/v1" spellcheck="false">
+        </div>
+        <div class="field">
+          <label>模型名</label>
+          <input class="input-line" id="llmModel" placeholder="模型名，例如 gpt-4o-mini" spellcheck="false">
+        </div>
+      </div>
     </div>
 
     <div class="modal-tip" id="llmTip">
-      支持 DeepSeek、Moonshot、通义、智谱，以及各类 OpenAI 中转。
-      如果提示跨域失败，说明该地址不允许浏览器直连，换一个支持 CORS 的中转地址即可。
+      不填也能用——「本地模式」不需要 Key、不联网，只是回答没那么灵活。
     </div>
 
     <div class="modal-foot">
