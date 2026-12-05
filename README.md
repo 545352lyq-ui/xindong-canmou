@@ -5,7 +5,7 @@
 纯前端、零依赖、不用注册，一个 HTML 文件跑完全部功能。**回答能念给你听，也能像打电话一样聊。**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-rose)](./LICENSE)
-[![Single File](https://img.shields.io/badge/build-single%20file-260KB-8a6a5f)](#快速开始)
+[![Single File](https://img.shields.io/badge/build-single%20file-320KB-8a6a5f)](#快速开始)
 [![No Backend](https://img.shields.io/badge/backend-none-8a6a5f)](#数据与隐私)
 
 ![封面](./assets/cover.jpg)
@@ -138,7 +138,7 @@ cd xindong-canmou
 ## 项目结构
 
 ```
-heart-tactician/
+xindong-canmou/
 ├─ index.html           # 构建产物（GitHub Pages 入口）
 ├─ 心动参谋.html         # 同一份产物，本地双击用
 ├─ build.js             # 把 love-coach/ 内联成单文件
@@ -186,6 +186,11 @@ node build.js     # → index.html + 心动参谋.html
 - [ ] 多对象档案
 - [ ] PWA 离线安装
 - [ ] 更多真实案例拆解
+
+## 更新日志
+
+- **v0.2.0** — 答案能念出来（每条回答下的「听」+ 顶栏「朗读」开关）；AI 军师支持语音通话（全屏通话、说完自动接话、字幕同步）；模型接入改成「选栏目」而非填地址
+- **v0.1.0** — 首个版本：对话复盘、读单句、发前检查、对练室、话术工坊、路线图、今日一条、男女双内容库
 
 ## 贡献
 

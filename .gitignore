@@ -17,6 +17,7 @@ video-kit/shots/
 
 # 截图脚本的临时文件
 assets/.*.html
+.tmp-shots/
 
 # 宣传片配乐为生成产物
 *.mp3
