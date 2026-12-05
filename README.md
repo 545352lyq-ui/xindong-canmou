@@ -60,8 +60,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/545352lyq-ui/心动参谋.git
-cd 心动参谋
+git clone https://github.com/545352lyq-ui/xindong-canmou.git
+cd xindong-canmou
 ```
 
 三种打开方式：
