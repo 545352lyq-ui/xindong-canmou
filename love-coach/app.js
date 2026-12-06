@@ -2512,12 +2512,27 @@
       title: '别背话术<br><span class="grad">学会接住她</span>',
       sub: '她那句「没事」，可能是真没事，也可能是三天的冷战。<br>在你按下发送之前，先替你踩一遍雷。',
       marquee: ['开场白', '已读不回', '冷场', '哄人', '道歉', '邀约', '冷战', '吃醋', '表白', '见家长', '异地', '纪念日', '她说不舒服', '太久没联系'],
-      card: {
-        av: '满', name: '小满', meta: '慢热型 · 第 3 轮', live: '对练中',
-        her: '随便你吧，我困了', split: '你要发的', me: '那早点睡，明天还要上班',
-        score: '32', verdict: '这句会让她退一步', why: '「早点睡」是把关心外包给一句口号',
-        fix1: '困了就先睡。', fix2: '明天中午我叫你吃饭。'
-      },
+      creed: ['不教套路', '不卖万能句', '不催你表白', '只帮你看懂', '替你先踩雷', '练到能接住'],
+      cards: [
+        {
+          av: '满', name: '小满', meta: '慢热型 · 第 3 轮', live: '正在拆解',
+          her: '随便你吧，我困了', split: '你要发的', me: '那早点睡，明天还要上班',
+          score: '32', verdict: '这句会让她退一步', why: '「早点睡」是把关心外包给一句口号',
+          fix1: '困了就先睡。', fix2: '明天中午我叫你吃饭。'
+        },
+        {
+          av: '夏', name: '林夏', meta: '会接话型 · 第 2 轮', live: '正在拆解',
+          her: '今天好累啊', split: '你要发的', me: '那就早点休息',
+          score: '41', verdict: '没错，但少了后半句', why: '她递的是情绪，你答的是作息',
+          fix1: '累成这样还想听你说。', fix2: '先讲讲今天谁惹你了。'
+        },
+        {
+          av: '琪', name: '周琪', meta: '忽冷忽热 · 第 5 轮', live: '正在拆解',
+          her: '你都不问问我吃饭了没', split: '你要发的', me: '我在忙，等下说',
+          score: '26', verdict: '这句会被算账', why: '「等下说」在她听来是「你不重要」',
+          fix1: '忙完了。', fix2: '饭吃了吗，我先听你说。'
+        }
+      ],
       heroes: [
         { strong: '她突然变冷了', sub: '回得慢、话变短、不再反问', seed: '她最近回我消息越来越慢，经常隔半天才回一个嗯，是不是没兴趣了' },
         { strong: '第一句说什么', sub: '加到了微信，但不敢开口', seed: '刚加上微信，第一句话该说什么才不尴尬' },
@@ -2528,12 +2543,27 @@
       title: '别猜心思<br><span class="grad">看他怎么做</span>',
       sub: '他那句「我在忙」，可能是真忙，也可能是客气。<br>在你决定等多久之前，先看清他给的信号。',
       marquee: ['他回得很慢', '已读不回', '暧昧不明', '他到底怎么想', '见家长', '前任', '异地', '冷战', '该不该继续', '要不要先开口', '拒绝追求者', '催婚', '只在深夜找我', '忽冷忽热'],
-      card: {
-        av: '泽', name: '阿泽', meta: '会聊型 · 第 3 轮', live: '对练中',
-        her: '在干嘛呢，突然想找你说话', split: '你要发的', me: '在加班，等下说',
-        score: '30', verdict: '这句会把他推远', why: '「等下说」把话关上了，他没位置可待',
-        fix1: '加班到十点。', fix2: '十点我找你，别先睡。'
-      },
+      creed: ['不猜心思', '不教你钓', '不劝你将就', '只帮你看清', '替你划底线', '练到能开口'],
+      cards: [
+        {
+          av: '泽', name: '阿泽', meta: '会聊型 · 第 3 轮', live: '正在拆解',
+          her: '在干嘛呢，突然想找你说话', split: '你要发的', me: '在加班，等下说',
+          score: '30', verdict: '这句会把他推远', why: '「等下说」把话关上了，他没位置可待',
+          fix1: '加班到十点。', fix2: '十点我找你，别先睡。'
+        },
+        {
+          av: '叙', name: '陈叙', meta: '忽冷忽热 · 第 4 轮', live: '正在拆解',
+          her: '最近有点忙，回得慢', split: '你要发的', me: '没关系，你先忙',
+          score: '38', verdict: '太懂事，等于放行', why: '你没问他忙到哪天，他就不用给答案',
+          fix1: '忙完这阵告诉我一声。', fix2: '我等你到月底，别让我空等。'
+        },
+        {
+          av: '野', name: '周野', meta: '暧昧不明 · 第 6 轮', live: '正在拆解',
+          her: '我们这样挺好的吧', split: '你要发的', me: '那看你想要什么',
+          score: '29', verdict: '这句把决定权推回去了', why: '他要的是你替他定，你反手把球扔回去',
+          fix1: '不好。', fix2: '我要的是明确的关系，想清楚再找我。'
+        }
+      ],
       heroes: [
         { strong: '他突然冷下来了', sub: '回得慢、话变短、不再主动', seed: '他最近回我消息越来越慢，一天到晚只说在忙，是不是不想继续了' },
         { strong: '他到底是不是认真的', sub: '聊得挺好，但从没说过算什么', seed: '我们聊了一个多月，每天都会说话，但他从来没约过我，也没说过我们算什么' },
@@ -2553,9 +2583,18 @@
       '<div><b>' + i[0] + '</b><span>' + i[1] + '</span></div>').join('');
   }
 
-  function renderCoverCard() {
-    const c = COVER[myGender].card;
-    $('#cvCard').innerHTML =
+  /* ---------- 封面：案例自动轮播 ---------- */
+  let cvAt = 0;
+  let cvTimer = null;
+  let cvHold = false;
+
+  function coverCards() {
+    const c = COVER[myGender];
+    return (c.cards && c.cards.length) ? c.cards : (c.card ? [c.card] : []);
+  }
+
+  function cardHTML(c) {
+    return '<div class="hv-inner">' +
       '<div class="hv-head">' +
         '<span class="hv-av">' + esc(c.av) + '</span>' +
         '<div class="hv-id"><b>' + esc(c.name) + '</b><i>' + esc(c.meta) + '</i></div>' +
@@ -2568,12 +2607,88 @@
         '<span class="hv-num">' + esc(c.score) + '</span>' +
         '<div class="hv-verdict"><b>' + esc(c.verdict) + '</b><span>' + esc(c.why) + '</span></div>' +
       '</div>' +
-      '<div class="hv-fix"><i>换成这样说</i>' + esc(c.fix1) + '<em>' + esc(c.fix2) + '</em></div>';
+      '<div class="hv-fix"><i>换成这样说</i>' + esc(c.fix1) + '<em>' + esc(c.fix2) + '</em></div>' +
+    '</div>';
+  }
+
+  function paintCoverDots() {
+    const box = $('#hvDots');
+    if (!box) return;
+    box.innerHTML = coverCards().map((_, i) =>
+      '<button class="hv-dot' + (i === cvAt ? ' on' : '') + '" data-i="' + i + '" aria-label="案例 ' + (i + 1) + '"></button>'
+    ).join('');
+  }
+
+  let cvSwapTimer = null;
+
+  function paintCoverCard(i, fade) {
+    const list = coverCards();
+    if (!list.length) return;
+    cvAt = ((i % list.length) + list.length) % list.length;
+    const card = $('#cvCard');
+    if (!card) return;
+    let inner = card.querySelector('.hv-inner');
+    if (!inner) {
+      card.innerHTML = '<div class="hv-inner"></div>';
+      inner = card.querySelector('.hv-inner');
+    }
+    const html = cardHTML(list[cvAt]);
+    clearTimeout(cvSwapTimer);
+    if (fade && inner.innerHTML) {
+      inner.classList.add('out');
+      cvSwapTimer = setTimeout(() => {
+        inner.innerHTML = html;
+        inner.classList.remove('out');
+        paintCoverDots();
+      }, 260);
+    } else {
+      inner.innerHTML = html;
+      inner.classList.remove('out');
+      paintCoverDots();
+    }
+  }
+
+  function coverLoop() {
+    clearInterval(cvTimer);
+    cvTimer = setInterval(() => {
+      if (!document.body.classList.contains('is-home')) return;
+      if (cvHold || document.hidden) return;
+      if (coverCards().length < 2) return;
+      paintCoverCard(cvAt + 1, true);
+    }, 7000);
+  }
+
+  function renderCoverCard() {
+    paintCoverCard(0, false);
+    coverLoop();
+
+    const vis = document.querySelector('.cv-visual');
+    if (vis && !vis.dataset.bound) {
+      vis.dataset.bound = '1';
+      vis.addEventListener('mouseenter', () => { cvHold = true; });
+      vis.addEventListener('mouseleave', () => { cvHold = false; });
+    }
+    const dots = $('#hvDots');
+    if (dots && !dots.dataset.bound) {
+      dots.dataset.bound = '1';
+      dots.addEventListener('click', e => {
+        const b = e.target.closest('.hv-dot');
+        if (!b) return;
+        paintCoverCard(parseInt(b.dataset.i, 10) || 0, true);
+      });
+    }
   }
 
   function renderMarquee() {
-    const row = COVER[myGender].marquee.map(t => '<span>' + esc(t) + '</span>').join('');
-    $('#mqTrack').innerHTML = row + row;
+    const list = COVER[myGender].marquee;
+    const join = arr => arr.map(t => '<span>' + esc(t) + '</span>').join('');
+    const fwd = join(list);
+    const credo = COVER[myGender].creed || list;
+    const back = join(credo);
+    const a = $('#mqTrack');
+    const b = $('#mqTrack2');
+    if (a) a.innerHTML = fwd + fwd;
+    if (b) b.innerHTML = back + back;
   }
 
   function renderHeroCards() {

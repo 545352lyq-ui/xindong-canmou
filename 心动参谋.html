@@ -1640,8 +1640,8 @@ body.is-home .main { background: #100C0B; }
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(1200px 700px at 18% -14%, #2A1E1D 0%, rgba(42, 30, 29, 0) 62%),
-    #100C0B;
+    radial-gradient(820px 540px at 24% -14%, rgba(206, 74, 100, .17) 0%, rgba(206, 74, 100, 0) 66%),
+    #0B0808;
   color: #F7EFE9;
   isolation: isolate;
 }
@@ -1655,21 +1655,10 @@ body.is-home .main { background: #100C0B; }
 }
 
 .cv-aura.a1 {
-  width: 700px; height: 520px; left: -180px; top: -190px;
-  background: radial-gradient(circle, rgba(206, 74, 100, .34), rgba(206, 74, 100, 0) 68%);
-  animation: drift1 24s ease-in-out infinite;
-}
-
-.cv-aura.a2 {
-  width: 600px; height: 460px; right: -110px; top: -70px;
-  background: radial-gradient(circle, rgba(223, 146, 66, .20), rgba(223, 146, 66, 0) 68%);
-  animation: drift2 28s ease-in-out infinite;
-}
-
-.cv-aura.a3 {
-  width: 740px; height: 440px; left: 34%; bottom: -270px;
-  background: radial-gradient(circle, rgba(122, 62, 112, .22), rgba(122, 62, 112, 0) 70%);
-  animation: drift1 34s ease-in-out infinite reverse;
+  width: 760px; height: 540px; left: -200px; top: -220px;
+  opacity: .72;
+  background: radial-gradient(circle, rgba(206, 74, 100, .30), rgba(206, 74, 100, 0) 68%);
+  animation: drift1 26s ease-in-out infinite;
 }
 
 @keyframes drift1 {
@@ -1686,7 +1675,7 @@ body.is-home .main { background: #100C0B; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: .32;
+  opacity: .14;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
 }
@@ -1701,7 +1690,7 @@ body.is-home .main { background: #100C0B; }
   display: grid;
   grid-template-columns: 1.06fr .94fr;
   align-items: center;
-  align-content: center;
+  align-content: safe center;
   gap: 64px;
   max-width: 1200px;
   width: 100%;
@@ -1737,27 +1726,30 @@ body.is-home .main { background: #100C0B; }
 }
 
 .cv-title {
-  margin: 26px 0 0;
-  font-size: clamp(40px, 4.6vw, 66px);
-  line-height: 1.14;
-  letter-spacing: -1.6px;
+  margin: 24px 0 0;
+  font-size: clamp(42px, 4.5vw, 64px);
+  line-height: 1.18;
+  letter-spacing: -2px;
   font-weight: 800;
   color: #FBF5F1;
 }
 
 .cv-title .grad {
-  background: linear-gradient(102deg, #FFB3C0 4%, #FFC48F 52%, #FFE0C6 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  display: inline-block;
+  padding: 2px 15px 5px;
+  margin-left: -7px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .075);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .045);
+  color: #FBF5F1;
+  -webkit-text-fill-color: #FBF5F1;
 }
 
 .cv-sub {
-  margin: 24px 0 0;
-  font-size: 15px;
+  margin: 26px 0 0;
+  font-size: 15.5px;
   line-height: 1.95;
-  color: rgba(247, 239, 233, .54);
+  color: rgba(247, 239, 233, .52);
   letter-spacing: .2px;
   text-wrap: pretty;
 }
@@ -1773,29 +1765,29 @@ body.is-home .main { background: #100C0B; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 50px;
-  padding: 0 26px;
-  border-radius: 15px;
-  background: linear-gradient(180deg, #FFF8F3, #F3E2D7);
-  color: #1A1211;
+  height: 48px;
+  padding: 0 25px;
+  border-radius: 99px;
+  background: #F7F2EC;
+  color: #171110;
   font-size: 14.5px;
   font-weight: 700;
-  letter-spacing: .3px;
-  box-shadow: 0 14px 34px -14px rgba(255, 160, 175, .5), inset 0 -1px 0 rgba(0, 0, 0, .08);
-  transition: transform .22s cubic-bezier(.2, .8, .3, 1), box-shadow .22s;
+  letter-spacing: .2px;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .9);
+  transition: transform .22s cubic-bezier(.2, .8, .3, 1), background .22s, box-shadow .22s;
 }
 
 .cta-main svg { width: 17px; height: 17px; transition: transform .22s; }
-.cta-main:hover { transform: translateY(-2px); box-shadow: 0 20px 42px -16px rgba(255, 160, 175, .62); }
+.cta-main:hover { transform: translateY(-1px); background: #FFFCF8; box-shadow: 0 18px 38px -18px rgba(0, 0, 0, .95); }
 .cta-main:hover svg { transform: translateX(3px); }
 .cta-main:active { transform: translateY(0); }
 
 .cta-ghost {
-  height: 50px;
+  height: 48px;
   padding: 0 22px;
-  border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, .15);
-  color: rgba(247, 239, 233, .82);
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(247, 239, 233, .78);
   font-size: 13.5px;
   font-weight: 550;
   transition: all .2s;
@@ -1805,72 +1797,77 @@ body.is-home .main { background: #100C0B; }
 
 .cv-stats {
   display: flex;
-  gap: 34px;
-  margin-top: 46px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, .075);
+  gap: 42px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
 }
 
-.cv-stats div { display: flex; flex-direction: column; gap: 3px; }
+.cv-stats div { display: flex; flex-direction: column; gap: 4px; }
 .cv-stats b {
-  font-size: 22px;
-  font-weight: 720;
-  letter-spacing: -.6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.5px;
   font-variant-numeric: tabular-nums;
-  color: #FBF5F1;
+  color: rgba(251, 245, 241, .92);
 }
-.cv-stats span { font-size: 11px; letter-spacing: .4px; color: rgba(247, 239, 233, .38); }
-.cv-stats div:last-child b { color: #F2B57C; }
+.cv-stats span { font-size: 10.5px; letter-spacing: .5px; color: rgba(247, 239, 233, .32); }
+.cv-stats div:last-child b { color: #FF9DB0; }
 
 /* 右：浮卡 */
 .cv-visual {
   position: relative;
   width: 100%;
-  max-width: 458px;
+  max-width: 468px;
   margin-left: auto;
-  padding: 20px 6px;
+  padding: 8px 0 0;
   isolation: isolate;
 }
-
-.cv-visual::before {
-  content: '';
-  position: absolute;
-  inset: -46px -34px;
-  z-index: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 58% 42%, rgba(206, 74, 100, .17), rgba(206, 74, 100, 0) 62%);
-  filter: blur(26px);
-  pointer-events: none;
-}
-
-.hv-ghost {
-  position: absolute;
-  inset: 40px 10px;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, .05);
-  background: rgba(255, 255, 255, .015);
-  pointer-events: none;
-}
-
-.hv-ghost.ga { transform: rotate(3.4deg) translate(11px, -8px); }
-.hv-ghost.gb { transform: rotate(-3deg) translate(-10px, 11px); }
 
 .hv-card {
   position: relative;
   z-index: 2;
-  border-radius: 22px;
-  padding: 18px 18px 16px;
-  background: linear-gradient(168deg, rgba(52, 40, 38, .93), rgba(26, 20, 19, .97));
-  border: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: 0 46px 90px -46px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .08);
-  backdrop-filter: blur(18px);
-  animation: hvFloat 9s ease-in-out infinite;
+  border-radius: 20px;
+  padding: 19px 19px 17px;
+  background: linear-gradient(172deg, rgba(38, 30, 29, .96), rgba(19, 15, 14, .985));
+  border: 1px solid rgba(255, 255, 255, .085);
+  box-shadow: 0 40px 80px -52px #000;
+  animation: hvFloat 11s ease-in-out infinite;
 }
 
-@keyframes hvFloat {
-  0%, 100% { transform: rotate(-1.4deg) translateY(0); }
-  50% { transform: rotate(-1.4deg) translateY(-9px); }
+.hv-inner {
+  transition: opacity .26s ease, transform .26s cubic-bezier(.2, .8, .3, 1);
 }
+
+.hv-inner.out { opacity: 0; transform: translateY(8px); }
+
+@keyframes hvFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* 轮播指示点 */
+.hv-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.hv-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border-radius: 99px;
+  background: rgba(247, 239, 233, .2);
+  transition: width .28s cubic-bezier(.2, .8, .3, 1), background .28s;
+}
+
+.hv-dot.on { width: 20px; background: #FF8E9E; }
+.hv-dot:hover { background: rgba(247, 239, 233, .42); }
 
 .hv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
 
@@ -1910,9 +1907,9 @@ body.is-home .main { background: #100C0B; }
 }
 
 .hv-bubble {
-  font-size: 12.8px;
-  line-height: 1.6;
-  padding: 10px 13px;
+  font-size: 13.2px;
+  line-height: 1.62;
+  padding: 11px 14px;
   border-radius: 14px;
   max-width: 90%;
   width: fit-content;
@@ -1994,37 +1991,57 @@ body.is-home .main { background: #100C0B; }
   z-index: 2;
   flex: none;
   overflow: hidden;
-  padding: 15px 0;
-  border-top: 1px solid rgba(255, 255, 255, .055);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  padding: 14px 0 17px;
+  border-top: 1px solid rgba(255, 255, 255, .05);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
 }
+
+.mq-row { overflow: hidden; }
+.mq-row + .mq-row { margin-top: 11px; }
 
 .mq-track {
   display: flex;
   width: max-content;
-  animation: mqScroll 42s linear infinite;
+  animation: mqScroll 52s linear infinite;
 }
+
+.mq-track.rev { animation: mqScrollRev 64s linear infinite; }
+
+.mq-track.rev span { color: rgba(255, 157, 176, .42); }
+.mq-track.rev span::after { background: rgba(255, 255, 255, .14); }
+
+.cv-marquee:hover .mq-track { animation-play-state: paused; }
 
 .mq-track span {
   position: relative;
-  padding: 0 20px;
-  font-size: 11.5px;
-  letter-spacing: 2px;
-  color: rgba(247, 239, 233, .34);
+  padding: 0 21px;
+  font-size: 12.3px;
+  letter-spacing: 1.3px;
+  color: rgba(247, 239, 233, .58);
   white-space: nowrap;
 }
 
 .mq-track span::after {
-  content: '·';
+  content: '';
   position: absolute;
-  right: -3px;
-  color: rgba(247, 239, 233, .12);
+  right: 0;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 50%;
+  background: rgba(224, 86, 111, .55);
 }
 
 @keyframes mqScroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes mqScrollRev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 /* 入场 */
@@ -2089,7 +2106,13 @@ body.is-home .today-card button:hover { color: #FF9DB0; }
 }
 
 @media (max-width: 720px) {
-  .cv-body { padding: 30px 20px 26px; gap: 34px; }
+  .cv-body {
+    padding: 30px 20px 34px;
+    gap: 34px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 34px), transparent 100%);
+  }
+  .mq-row + .mq-row { display: none; }
   .cv-title { font-size: 34px; letter-spacing: -1px; margin-top: 20px; }
   .cv-sub { font-size: 13.5px; line-height: 1.9; margin-top: 18px; }
   .cv-sub br { display: none; }
@@ -2109,7 +2132,7 @@ body.is-home .today-card button:hover { color: #FF9DB0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cv-aura, .hv-card, .mq-track, .cv-eyebrow .pip, .lv-dot { animation: none !important; }
+  .cv-aura, .hv-card, .mq-track, .mq-track.rev, .cv-eyebrow .pip, .lv-dot { animation: none !important; }
   .rv { animation-duration: .01ms !important; }
 }
 
@@ -3431,6 +3454,26 @@ body.call-mode { overflow: hidden; }
   .call-btn { padding: 4px 9px; }
 }
 
+
+/* 矮屏（笔记本 13/14 寸）压缩首屏，避免上下被裁 */
+@media (max-height: 800px) {
+  .cv-body { padding: 28px 46px 22px; gap: 44px; }
+  .cv-title { font-size: clamp(36px, 3.9vw, 52px); letter-spacing: -1.6px; }
+  .cv-sub { margin-top: 20px; font-size: 14.6px; line-height: 1.85; }
+  .cv-actions { margin-top: 26px; }
+  .cta-main, .cta-ghost { height: 44px; }
+  .cv-stats { margin-top: 30px; padding-top: 18px; gap: 32px; }
+  .cv-visual { padding-top: 0; }
+  .hv-card { padding: 16px 16px 14px; }
+  .hv-bubble { font-size: 12.6px; padding: 9px 12px; }
+  .hv-split { margin: 11px 0 8px; }
+  .hv-score { margin-top: 12px; padding-top: 11px; }
+  .hv-fix { margin-top: 11px; padding: 9px 12px; }
+  .hv-dots { margin-top: 11px; }
+  .cv-marquee { padding: 10px 0 12px; }
+  .mq-row + .mq-row { margin-top: 8px; }
+}
+
 </style>
 </head>
 <body class="is-home">
@@ -3586,8 +3629,6 @@ body.call-mode { overflow: hidden; }
     <section class="view active" id="view-home">
       <div class="cv">
         <div class="cv-aura a1"></div>
-        <div class="cv-aura a2"></div>
-        <div class="cv-aura a3"></div>
         <div class="cv-grain"></div>
 
         <div class="cv-body">
@@ -3624,15 +3665,14 @@ body.call-mode { overflow: hidden; }
           </div>
 
           <div class="cv-visual rv" style="--d:3">
-            <div class="hv-ghost ga"></div>
-            <div class="hv-ghost gb"></div>
-
             <div class="hv-card" id="cvCard"></div>
+            <div class="hv-dots" id="hvDots"></div>
           </div>
         </div>
 
         <div class="cv-marquee">
-          <div class="mq-track" id="mqTrack"></div>
+          <div class="mq-row"><div class="mq-track" id="mqTrack"></div></div>
+          <div class="mq-row"><div class="mq-track rev" id="mqTrack2"></div></div>
         </div>
       </div>
     </section>
@@ -7902,12 +7942,27 @@ const THREAD_SAMPLES_F = [
       title: '别背话术<br><span class="grad">学会接住她</span>',
       sub: '她那句「没事」，可能是真没事，也可能是三天的冷战。<br>在你按下发送之前，先替你踩一遍雷。',
       marquee: ['开场白', '已读不回', '冷场', '哄人', '道歉', '邀约', '冷战', '吃醋', '表白', '见家长', '异地', '纪念日', '她说不舒服', '太久没联系'],
-      card: {
-        av: '满', name: '小满', meta: '慢热型 · 第 3 轮', live: '对练中',
-        her: '随便你吧，我困了', split: '你要发的', me: '那早点睡，明天还要上班',
-        score: '32', verdict: '这句会让她退一步', why: '「早点睡」是把关心外包给一句口号',
-        fix1: '困了就先睡。', fix2: '明天中午我叫你吃饭。'
-      },
+      creed: ['不教套路', '不卖万能句', '不催你表白', '只帮你看懂', '替你先踩雷', '练到能接住'],
+      cards: [
+        {
+          av: '满', name: '小满', meta: '慢热型 · 第 3 轮', live: '正在拆解',
+          her: '随便你吧，我困了', split: '你要发的', me: '那早点睡，明天还要上班',
+          score: '32', verdict: '这句会让她退一步', why: '「早点睡」是把关心外包给一句口号',
+          fix1: '困了就先睡。', fix2: '明天中午我叫你吃饭。'
+        },
+        {
+          av: '夏', name: '林夏', meta: '会接话型 · 第 2 轮', live: '正在拆解',
+          her: '今天好累啊', split: '你要发的', me: '那就早点休息',
+          score: '41', verdict: '没错，但少了后半句', why: '她递的是情绪，你答的是作息',
+          fix1: '累成这样还想听你说。', fix2: '先讲讲今天谁惹你了。'
+        },
+        {
+          av: '琪', name: '周琪', meta: '忽冷忽热 · 第 5 轮', live: '正在拆解',
+          her: '你都不问问我吃饭了没', split: '你要发的', me: '我在忙，等下说',
+          score: '26', verdict: '这句会被算账', why: '「等下说」在她听来是「你不重要」',
+          fix1: '忙完了。', fix2: '饭吃了吗，我先听你说。'
+        }
+      ],
       heroes: [
         { strong: '她突然变冷了', sub: '回得慢、话变短、不再反问', seed: '她最近回我消息越来越慢，经常隔半天才回一个嗯，是不是没兴趣了' },
         { strong: '第一句说什么', sub: '加到了微信，但不敢开口', seed: '刚加上微信，第一句话该说什么才不尴尬' },
@@ -7918,12 +7973,27 @@ const THREAD_SAMPLES_F = [
       title: '别猜心思<br><span class="grad">看他怎么做</span>',
       sub: '他那句「我在忙」，可能是真忙，也可能是客气。<br>在你决定等多久之前，先看清他给的信号。',
       marquee: ['他回得很慢', '已读不回', '暧昧不明', '他到底怎么想', '见家长', '前任', '异地', '冷战', '该不该继续', '要不要先开口', '拒绝追求者', '催婚', '只在深夜找我', '忽冷忽热'],
-      card: {
-        av: '泽', name: '阿泽', meta: '会聊型 · 第 3 轮', live: '对练中',
-        her: '在干嘛呢，突然想找你说话', split: '你要发的', me: '在加班，等下说',
-        score: '30', verdict: '这句会把他推远', why: '「等下说」把话关上了，他没位置可待',
-        fix1: '加班到十点。', fix2: '十点我找你，别先睡。'
-      },
+      creed: ['不猜心思', '不教你钓', '不劝你将就', '只帮你看清', '替你划底线', '练到能开口'],
+      cards: [
+        {
+          av: '泽', name: '阿泽', meta: '会聊型 · 第 3 轮', live: '正在拆解',
+          her: '在干嘛呢，突然想找你说话', split: '你要发的', me: '在加班，等下说',
+          score: '30', verdict: '这句会把他推远', why: '「等下说」把话关上了，他没位置可待',
+          fix1: '加班到十点。', fix2: '十点我找你，别先睡。'
+        },
+        {
+          av: '叙', name: '陈叙', meta: '忽冷忽热 · 第 4 轮', live: '正在拆解',
+          her: '最近有点忙，回得慢', split: '你要发的', me: '没关系，你先忙',
+          score: '38', verdict: '太懂事，等于放行', why: '你没问他忙到哪天，他就不用给答案',
+          fix1: '忙完这阵告诉我一声。', fix2: '我等你到月底，别让我空等。'
+        },
+        {
+          av: '野', name: '周野', meta: '暧昧不明 · 第 6 轮', live: '正在拆解',
+          her: '我们这样挺好的吧', split: '你要发的', me: '那看你想要什么',
+          score: '29', verdict: '这句把决定权推回去了', why: '他要的是你替他定，你反手把球扔回去',
+          fix1: '不好。', fix2: '我要的是明确的关系，想清楚再找我。'
+        }
+      ],
       heroes: [
         { strong: '他突然冷下来了', sub: '回得慢、话变短、不再主动', seed: '他最近回我消息越来越慢，一天到晚只说在忙，是不是不想继续了' },
         { strong: '他到底是不是认真的', sub: '聊得挺好，但从没说过算什么', seed: '我们聊了一个多月，每天都会说话，但他从来没约过我，也没说过我们算什么' },
@@ -7943,9 +8013,18 @@ const THREAD_SAMPLES_F = [
       '<div><b>' + i[0] + '</b><span>' + i[1] + '</span></div>').join('');
   }
 
-  function renderCoverCard() {
-    const c = COVER[myGender].card;
-    $('#cvCard').innerHTML =
+  /* ---------- 封面：案例自动轮播 ---------- */
+  let cvAt = 0;
+  let cvTimer = null;
+  let cvHold = false;
+
+  function coverCards() {
+    const c = COVER[myGender];
+    return (c.cards && c.cards.length) ? c.cards : (c.card ? [c.card] : []);
+  }
+
+  function cardHTML(c) {
+    return '<div class="hv-inner">' +
       '<div class="hv-head">' +
         '<span class="hv-av">' + esc(c.av) + '</span>' +
         '<div class="hv-id"><b>' + esc(c.name) + '</b><i>' + esc(c.meta) + '</i></div>' +
@@ -7958,12 +8037,88 @@ const THREAD_SAMPLES_F = [
         '<span class="hv-num">' + esc(c.score) + '</span>' +
         '<div class="hv-verdict"><b>' + esc(c.verdict) + '</b><span>' + esc(c.why) + '</span></div>' +
       '</div>' +
-      '<div class="hv-fix"><i>换成这样说</i>' + esc(c.fix1) + '<em>' + esc(c.fix2) + '</em></div>';
+      '<div class="hv-fix"><i>换成这样说</i>' + esc(c.fix1) + '<em>' + esc(c.fix2) + '</em></div>' +
+    '</div>';
+  }
+
+  function paintCoverDots() {
+    const box = $('#hvDots');
+    if (!box) return;
+    box.innerHTML = coverCards().map((_, i) =>
+      '<button class="hv-dot' + (i === cvAt ? ' on' : '') + '" data-i="' + i + '" aria-label="案例 ' + (i + 1) + '"></button>'
+    ).join('');
+  }
+
+  let cvSwapTimer = null;
+
+  function paintCoverCard(i, fade) {
+    const list = coverCards();
+    if (!list.length) return;
+    cvAt = ((i % list.length) + list.length) % list.length;
+    const card = $('#cvCard');
+    if (!card) return;
+    let inner = card.querySelector('.hv-inner');
+    if (!inner) {
+      card.innerHTML = '<div class="hv-inner"></div>';
+      inner = card.querySelector('.hv-inner');
+    }
+    const html = cardHTML(list[cvAt]);
+    clearTimeout(cvSwapTimer);
+    if (fade && inner.innerHTML) {
+      inner.classList.add('out');
+      cvSwapTimer = setTimeout(() => {
+        inner.innerHTML = html;
+        inner.classList.remove('out');
+        paintCoverDots();
+      }, 260);
+    } else {
+      inner.innerHTML = html;
+      inner.classList.remove('out');
+      paintCoverDots();
+    }
+  }
+
+  function coverLoop() {
+    clearInterval(cvTimer);
+    cvTimer = setInterval(() => {
+      if (!document.body.classList.contains('is-home')) return;
+      if (cvHold || document.hidden) return;
+      if (coverCards().length < 2) return;
+      paintCoverCard(cvAt + 1, true);
+    }, 7000);
+  }
+
+  function renderCoverCard() {
+    paintCoverCard(0, false);
+    coverLoop();
+
+    const vis = document.querySelector('.cv-visual');
+    if (vis && !vis.dataset.bound) {
+      vis.dataset.bound = '1';
+      vis.addEventListener('mouseenter', () => { cvHold = true; });
+      vis.addEventListener('mouseleave', () => { cvHold = false; });
+    }
+    const dots = $('#hvDots');
+    if (dots && !dots.dataset.bound) {
+      dots.dataset.bound = '1';
+      dots.addEventListener('click', e => {
+        const b = e.target.closest('.hv-dot');
+        if (!b) return;
+        paintCoverCard(parseInt(b.dataset.i, 10) || 0, true);
+      });
+    }
   }
 
   function renderMarquee() {
-    const row = COVER[myGender].marquee.map(t => '<span>' + esc(t) + '</span>').join('');
-    $('#mqTrack').innerHTML = row + row;
+    const list = COVER[myGender].marquee;
+    const join = arr => arr.map(t => '<span>' + esc(t) + '</span>').join('');
+    const fwd = join(list);
+    const credo = COVER[myGender].creed || list;
+    const back = join(credo);
+    const a = $('#mqTrack');
+    const b = $('#mqTrack2');
+    if (a) a.innerHTML = fwd + fwd;
+    if (b) b.innerHTML = back + back;
   }
 
   function renderHeroCards() {
